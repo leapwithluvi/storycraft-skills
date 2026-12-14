@@ -1,0 +1,6 @@
+name: storycraft
+version: 1.0.0
+description: StoryCraft novel-writing skills and workflow bootstrap for Hermes Agent
+author: leapwithluvi
+provides_hooks:
+  - pre_llm_call

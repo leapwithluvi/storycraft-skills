@@ -1,22 +1,8 @@
-// StoryCraft Skills — Main Programmatic Entrypoint
-import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
-import { join, resolve, dirname } from 'node:path';
-
-const ROOT = resolve(dirname(new URL(import.meta.url).pathname));
-const SKILLS_DIR = join(ROOT, 'skills');
-
-export function getSkillsDir() {
-  return SKILLS_DIR;
-}
-
-export function listSkillNames() {
-  if (!existsSync(SKILLS_DIR)) return [];
-  return readdirSync(SKILLS_DIR).filter(d => {
-    return statSync(join(SKILLS_DIR, d)).isDirectory() && existsSync(join(SKILLS_DIR, d, 'SKILL.md'));
-  });
-}
-
-export default {
-  getSkillsDir,
-  listSkillNames
-};
+// Root entrypoint for OpenCode V2 directory-form plugin registration.
+//
+// OpenCode V2 hosts (2.0.4 or later) require config plugin entries to be
+// directories with an index entrypoint and reject bare file paths. npm/git
+// package installs resolve via package.json `main`; this file only serves the
+// directory form, an absolute path such as
+// `"plugins": ["/path/to/storycraft-skills"]` (`~` is not expanded).
+export { default } from './.opencode/plugins/storycraft.js';

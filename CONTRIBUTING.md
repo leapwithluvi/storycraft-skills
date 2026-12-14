@@ -118,6 +118,19 @@ The test runner will verify:
 - Presence of all 9 mandatory sections.
 - Body length adequacy (minimum 80 lines of substantive craft instructions).
 - No placeholder or unfinished TODO tokens.
+- Every plugin manifest (Claude, Cursor, Codex, Devin, Kimi, Antigravity, Muse, Hermes, Gemini, and the marketplace files) agrees on version and plugin name, and every path they reference exists.
+- Muse's explicit skill list matches the `skills/` directories.
+
+## Releasing
+
+All version numbers live in the manifests listed in `.version-bump.json`. Never edit them by hand:
+
+```bash
+npm run check-version          # show every version and detect drift
+npm run bump-version -- 1.1.0  # bump every manifest, then audit for missed files
+```
+
+If you add a new harness manifest, add it to `.version-bump.json`; the manifest test fails until you do.
 
 ---
 

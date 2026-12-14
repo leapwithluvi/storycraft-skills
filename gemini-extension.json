@@ -1,8 +1,6 @@
 {
   "name": "storycraft",
+  "description": "Professional novel-writing methodology for coding agents: 23 literary craft skills from premise to continuity, with persistent story state.",
   "version": "1.0.0",
-  "displayName": "StoryCraft Skills",
-  "description": "Professional fiction writing and novel architecture skills for Gemini CLI and Antigravity.",
-  "author": "leapwithluvi",
-  "entrypoint": "CLAUDE.md"
+  "contextFileName": "GEMINI.md"
 }

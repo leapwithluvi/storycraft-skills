@@ -71,7 +71,7 @@ StoryCraft is available via the Claude Code plugin ecosystem.
 - Register the marketplace:
 
   ```bash
-  /plugin marketplace add leapwithluvi/storycraft-marketplace
+  /plugin marketplace add leapwithluvi/storycraft-skills
   ```
 
 - Install the plugin from this marketplace:
@@ -198,7 +198,7 @@ Cursor Agent automatically applies all 23 skills during your writing sessions.
 - Register the marketplace:
 
   ```bash
-  copilot plugin marketplace add leapwithluvi/storycraft-marketplace
+  copilot plugin marketplace add leapwithluvi/storycraft-skills
   ```
 
 - Install the plugin:

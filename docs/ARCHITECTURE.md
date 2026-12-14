@@ -30,6 +30,7 @@ storycraft-skills/
 ├── .muse-plugin/                # Muse plugin + marketplace manifests
 ├── .opencode/                   # OpenCode plugin (plugins/storycraft.js) and install guide
 ├── .pi/                         # Pi extension package
+├── hooks/                       # SessionStart hook (Claude Code, Cursor, Muse): full skill + state in novel projects, short pointer elsewhere
 ├── docs/                        # Architecture, quickstart, and design specs
 ├── scripts/                     # Developer utilities (validate-skills.mjs, bump-version.mjs)
 ├── tests/                       # Automated validation and verification test suite

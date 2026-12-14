@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "name": "storycraft",
   "displayName": "StoryCraft",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Professional novel-writing methodology for coding agents: 23 literary craft skills from premise to continuity, with persistent story state.",
   "compat": {
     "source": "native",
@@ -104,7 +104,17 @@
       }
     ],
     "commands": [],
-    "hooks": [],
+    "hooks": [
+      {
+        "id": "session-start",
+        "event": "SessionStart",
+        "command": [
+          "bash",
+          "hooks/session-start"
+        ],
+        "timeoutMs": 5000
+      }
+    ],
     "mcpServers": [],
     "reminders": []
   }

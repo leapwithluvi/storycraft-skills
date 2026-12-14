@@ -96,8 +96,75 @@ describe('Manifest path references resolve', () => {
     assert.ok(exists('index.js'));
   });
 
+  it('session hook files exist and are wired to the right harnesses', () => {
+    const claude = json('hooks/hooks.json').hooks.SessionStart[0].hooks[0];
+    assert.match(claude.command, /hooks\/run-hook\.cmd.*session-start/);
+    assert.equal(json('hooks/hooks-cursor.json').hooks.sessionStart[0].command, './hooks/run-hook.cmd session-start');
+    assert.equal(json('.cursor-plugin/plugin.json').hooks, './hooks/hooks-cursor.json');
+    for (const f of ['hooks/session-start', 'hooks/run-hook.cmd']) assert.ok(exists(f), `${f} missing`);
+  });
+
   it('marketplace sources are local', () => {
     for (const f of ['.claude-plugin/marketplace.json', '.muse-plugin/marketplace.json']) assert.equal(json(f).plugins[0].source, './');
+  });
+});
+
+describe('Per-harness guardrails', () => {
+  it('Codex keeps an empty hooks object so it does not auto-discover hooks/hooks.json', () => {
+    // Codex has no session-start event. The empty object is deliberate: it stops Codex
+    // from auto-loading the Claude Code hook config under hooks/. Do not "clean it up".
+    assert.deepEqual(json('.codex-plugin/plugin.json').hooks, {});
+  });
+
+  it('Devin manifest stays skills-only (skills are auto-discovered, no hook fields)', () => {
+    const m = json('.devin-plugin/plugin.json');
+    const unsupported = ['skills', 'hooks', 'commands', 'sessionStart', 'contextFileName', 'inject'];
+    assert.deepEqual(unsupported.filter(f => f in m), [], 'unsupported Devin manifest fields');
+  });
+
+  it('Antigravity has no root hooks.json (it would be shared by every harness reading the repo root)', () => {
+    assert.equal(exists('hooks.json'), false);
+  });
+
+  it('Kimi loads using-storycraft at session start', () => {
+    assert.equal(json('.kimi-plugin/plugin.json').sessionStart.skill, 'using-storycraft');
+  });
+
+  it('Muse registers the SessionStart hook through the shared script', () => {
+    const hook = json('.muse-plugin/plugin.json').capabilities.hooks.find(h => h.id === 'session-start');
+    assert.ok(hook, 'muse session-start hook missing');
+    assert.equal(hook.event, 'SessionStart');
+    assert.equal(hook.command.join(' '), 'bash hooks/session-start');
+  });
+
+  it('Codex marketplace entry is installable', () => {
+    const entry = json('.agents/plugins/marketplace.json').plugins[0];
+    assert.deepEqual(entry.policy, { installation: 'AVAILABLE', authentication: 'ON_INSTALL' });
+    assert.equal(entry.category, 'Developer Tools');
+  });
+});
+
+describe('Skill packaging', () => {
+  // After a compaction Claude Code re-attaches each invoked skill truncated to 20,000
+  // characters. Bytes are stricter than characters for non-ASCII text.
+  it('every SKILL.md is under 20,000 bytes', () => {
+    for (const name of skillNames) {
+      const size = readFileSync(join(ROOT, 'skills', name, 'SKILL.md')).length;
+      assert.ok(size < 20000, `skills/${name}/SKILL.md is ${size} bytes; move rarely-needed content into references/`);
+    }
+  });
+
+  it('skills ship no development material (creation logs, pressure scenarios)', () => {
+    const bad = [];
+    const walk = (dir) => {
+      for (const e of readdirSync(join(ROOT, dir), { withFileTypes: true })) {
+        const rel = `${dir}/${e.name}`;
+        if (e.isDirectory()) walk(rel);
+        else if (e.name === 'CREATION-LOG.md' || /^test-.*\.md$/.test(e.name)) bad.push(rel);
+      }
+    };
+    walk('skills');
+    assert.deepEqual(bad, []);
   });
 });
 

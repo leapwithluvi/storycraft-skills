@@ -1,5 +1,36 @@
 # Release Notes
 
+## Release v1.1.0 (2026-12-14)
+
+Multi-harness hardening: every harness manifest now follows the schema used by the reference multi-harness plugin obra/superpowers, the plugin can be installed from this repository on more harnesses, and `using-storycraft` activates deterministically where the harness allows it.
+
+### Highlights
+
+- **Deterministic activation via SessionStart hook (Claude Code, Cursor, Muse; Copilot CLI shares the Claude Code hook path).** `hooks/session-start` injects the `using-storycraft` skill together with your current `story-state.md` when the working folder is a novel project (`story-state.md`, `story-bible.md`, or `manuscript/` present). In any other folder it injects only a short pointer, so coding sessions are not cluttered. Claude Code and Muse use the nested `hookSpecificOutput` form, Cursor uses `additional_context`, and other hosts get the generic `additionalContext` form.
+- **Runtime plugins** that inject the same bootstrap on harnesses without a shell hook: OpenCode (V1 and V2, `.opencode/plugins/storycraft.js`), Pi (`.pi/extensions/storycraft.js`), and Hermes (`.hermes-plugin/__init__.py`). Kimi loads `using-storycraft` through `sessionStart.skill`.
+- **Marketplace manifests** for Claude Code (`.claude-plugin/marketplace.json`), Muse (`.muse-plugin/marketplace.json`), and Codex (`.agents/plugins/marketplace.json`). This repository can now be registered directly as a marketplace.
+- **Version tooling that cannot drift.** `scripts/bump-version.mjs` (`--check`, `--audit`, bump) updates all 12 declared version fields, and a test fails if any manifest disagrees or is missing from `.version-bump.json`.
+- **New tests:** manifest consistency and path resolution, per-harness guardrails, a 20,000-byte ceiling per `SKILL.md` (Claude Code truncates larger skills after compaction), no development files inside `skills/`, and a behavioural test of the session hook (all tiers, every harness output shape, empty `PATH`, and plugin-root working directories).
+
+### Migration notes
+
+- **The plugin and package are renamed from `storycraft-skills` to `storycraft`**, matching the install commands in the README. Reinstall under the new name. The GitHub repository name is unchanged.
+- **Claude Code and Copilot:** the marketplace is now this repository. Run `/plugin marketplace add leapwithluvi/storycraft-skills`, then `/plugin install storycraft@storycraft-marketplace`.
+- **Hermes** now uses `.hermes-plugin/plugin.yaml` plus `__init__.py` instead of `plugin.json`.
+- **`scripts/bump-version.sh` is replaced** by `scripts/bump-version.mjs` (Node, no `jq` or `yq`). Use `npm run bump-version -- <version>` and `npm run check-version`.
+- **OpenCode** install instructions changed. See `.opencode/INSTALL.md`.
+- **Gemini** now declares `contextFileName: "GEMINI.md"` instead of `entrypoint`.
+
+### Known limits
+
+- Codex has no session-start event, and Devin and Antigravity are left on description-based triggering: Devin surfaces skill descriptions natively, and an Antigravity hook needs a root `hooks.json` shared by every harness that reads the repository root. `tests/manifests.test.mjs` guards both decisions. Codex's empty `hooks` object is deliberate.
+- On Cursor and Muse the hook may start from the plugin directory instead of your workspace. In that case it injects the short pointer, and `using-storycraft` reads `story-state.md` itself.
+- The OpenCode, Pi, Hermes, and hook runtimes, and all manifest schemas, are tested with stubs and scripts, not against the live hosts.
+
+### Credits
+
+Parts of the multi-harness layer are adapted from [obra/superpowers](https://github.com/obra/superpowers) (MIT). See `THIRD_PARTY_NOTICES.md`.
+
 ## Release v1.0.0 (2026-11-01)
 
 Initial release of StoryCraft Skills: a complete fiction writing methodology and agentic skill system for novel architects, fiction authors, and writing agents.

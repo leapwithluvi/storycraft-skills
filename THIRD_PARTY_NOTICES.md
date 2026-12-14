@@ -11,6 +11,7 @@ tooling follow its design. The files below contain adapted code:
 - `.pi/extensions/storycraft.js`
 - `.hermes-plugin/__init__.py`
 - `scripts/bump-version.mjs`
+- `hooks/run-hook.cmd` (copied) and `hooks/session-start` (per-harness JSON output shape)
 
 The original license text follows, unmodified.
 

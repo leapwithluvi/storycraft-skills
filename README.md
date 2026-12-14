@@ -50,6 +50,8 @@ Next up, once you say "write", it launches an autonomous drafting process using 
 
 There's a bunch more to it, but that's the core of the system. And because the skills trigger automatically via workflow slash commands or autonomous orchestration, you don't need to do anything special. Your writing agent just has StoryCraft.
 
+**Deterministic activation (Claude Code, Cursor, Muse).** A `SessionStart` hook runs at the start of each session, after `/clear`, and after compaction, so `using-storycraft` never depends on the model guessing from a description. In a novel project (a `story-state.md`, `story-bible.md`, or `manuscript/` in the working folder) it loads the full skill and your current `story-state.md`, so you resume exactly where you stopped. In any other folder it adds only a short pointer to invoke `using-storycraft` when you ask to write fiction, so coding sessions are not cluttered. Claude Code reports your project folder directly; on Cursor and Muse the hook may start from the plugin folder, in which case you get the pointer and the skill reads `story-state.md` itself. Codex, Devin, and Antigravity have no suitable session-start hook, so they rely on the skill description.
+
 ## Installation
 
 Installation differs by harness. If you use more than one, install StoryCraft separately for each one.

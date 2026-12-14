@@ -120,6 +120,7 @@ The test runner will verify:
 - No placeholder or unfinished TODO tokens.
 - Every plugin manifest (Claude, Cursor, Codex, Devin, Kimi, Antigravity, Muse, Hermes, Gemini, and the marketplace files) agrees on version and plugin name, and every path they reference exists.
 - Muse's explicit skill list matches the `skills/` directories.
+- The SessionStart hook (`hooks/session-start`) always injects (full skill in a novel project, short pointer elsewhere) and emits valid JSON per harness (`tests/test-session-hook.sh`).
 
 ## Releasing
 

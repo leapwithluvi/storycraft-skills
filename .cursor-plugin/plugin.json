@@ -2,7 +2,7 @@
   "name": "storycraft",
   "displayName": "StoryCraft",
   "description": "Professional novel-writing methodology for coding agents: 23 literary craft skills from premise to continuity, with persistent story state.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": {
     "name": "Luvi Aprilyansyah Gabriel",
     "email": "itsluvi13@gmail.com"
@@ -21,5 +21,6 @@
     "editing",
     "workflow"
   ],
-  "skills": "./skills/"
+  "skills": "./skills/",
+  "hooks": "./hooks/hooks-cursor.json"
 }

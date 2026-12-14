@@ -1,0 +1,20 @@
+{
+  "name": "storycraft-marketplace",
+  "interface": {
+    "displayName": "StoryCraft"
+  },
+  "plugins": [
+    {
+      "name": "storycraft",
+      "source": {
+        "source": "url",
+        "url": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

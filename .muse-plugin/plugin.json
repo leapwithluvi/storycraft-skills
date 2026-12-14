@@ -1,6 +1,121 @@
 {
+  "schemaVersion": 1,
   "name": "storycraft",
-  "version": "1.0.0",
-  "description": "StoryCraft novel writing skills for Muse.",
-  "skillsDir": "skills"
+  "displayName": "StoryCraft",
+  "version": "1.1.0",
+  "description": "Professional novel-writing methodology for coding agents: 23 literary craft skills from premise to continuity, with persistent story state.",
+  "compat": {
+    "source": "native",
+    "manifestDir": ".muse-plugin"
+  },
+  "capabilities": {
+    "skills": [
+      {
+        "id": "novel-brainstorming",
+        "path": "skills/novel-brainstorming/SKILL.md"
+      },
+      {
+        "id": "novel-chapter-drafter",
+        "path": "skills/novel-chapter-drafter/SKILL.md"
+      },
+      {
+        "id": "novel-chapter-outline",
+        "path": "skills/novel-chapter-outline/SKILL.md"
+      },
+      {
+        "id": "novel-character-architect",
+        "path": "skills/novel-character-architect/SKILL.md"
+      },
+      {
+        "id": "novel-continuity-checker",
+        "path": "skills/novel-continuity-checker/SKILL.md"
+      },
+      {
+        "id": "novel-deep-pov",
+        "path": "skills/novel-deep-pov/SKILL.md"
+      },
+      {
+        "id": "novel-dialogue-subtext",
+        "path": "skills/novel-dialogue-subtext/SKILL.md"
+      },
+      {
+        "id": "novel-genre-specialist",
+        "path": "skills/novel-genre-specialist/SKILL.md"
+      },
+      {
+        "id": "novel-lore-bible",
+        "path": "skills/novel-lore-bible/SKILL.md"
+      },
+      {
+        "id": "novel-market-analyst",
+        "path": "skills/novel-market-analyst/SKILL.md"
+      },
+      {
+        "id": "novel-master-reviewer",
+        "path": "skills/novel-master-reviewer/SKILL.md"
+      },
+      {
+        "id": "novel-mega-serial-architect",
+        "path": "skills/novel-mega-serial-architect/SKILL.md"
+      },
+      {
+        "id": "novel-pacing-doctor",
+        "path": "skills/novel-pacing-doctor/SKILL.md"
+      },
+      {
+        "id": "novel-plot-architect",
+        "path": "skills/novel-plot-architect/SKILL.md"
+      },
+      {
+        "id": "novel-premise-hook",
+        "path": "skills/novel-premise-hook/SKILL.md"
+      },
+      {
+        "id": "novel-prose-stylist",
+        "path": "skills/novel-prose-stylist/SKILL.md"
+      },
+      {
+        "id": "novel-scene-beater",
+        "path": "skills/novel-scene-beater/SKILL.md"
+      },
+      {
+        "id": "novel-sensory-immersion",
+        "path": "skills/novel-sensory-immersion/SKILL.md"
+      },
+      {
+        "id": "novel-session-memory",
+        "path": "skills/novel-session-memory/SKILL.md"
+      },
+      {
+        "id": "novel-structural-editor",
+        "path": "skills/novel-structural-editor/SKILL.md"
+      },
+      {
+        "id": "novel-twist-architect",
+        "path": "skills/novel-twist-architect/SKILL.md"
+      },
+      {
+        "id": "novel-worldbuilder",
+        "path": "skills/novel-worldbuilder/SKILL.md"
+      },
+      {
+        "id": "using-storycraft",
+        "path": "skills/using-storycraft/SKILL.md"
+      }
+    ],
+    "commands": [],
+    "hooks": [
+      {
+        "id": "session-start",
+        "event": "SessionStart",
+        "command": [
+          "bash",
+          "hooks/session-start"
+        ],
+        "timeoutMs": 5000
+      }
+    ],
+    "mcpServers": [],
+    "reminders": []
+  }
 }

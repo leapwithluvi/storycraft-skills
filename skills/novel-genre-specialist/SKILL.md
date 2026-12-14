@@ -1,7 +1,7 @@
 ---
 name: novel-genre-specialist
-description: "Use when calibrating a novel to specific genre conventions, reader expectations, obligatory scenes, and trope subversions — covers Fantasy, Sci-Fi, Mystery, Thriller, Romance, Horror, Historical, and Webnovel/LitRPG genres."
-version: "1.0.0"
+description: "Use when a novel's genre is chosen or unclear, when readers of that genre expect obligatory scenes, or when the author wants to subvert tropes (fantasy, sci-fi, mystery, thriller, romance, horror, historical, LitRPG)"
+version: "1.1.0"
 category: "ideation"
 stage: 1
 tags: ["novel", "fiction", "genre", "tropes", "conventions", "obligatory-scenes", "fantasy", "mystery", "romance", "thriller", "scifi", "horror"]
@@ -89,6 +89,9 @@ Never use a trope purely out of laziness. Treat tropes as conscious strategic to
 - Current outline from `novel-plot-architect` or `novel-chapter-outline`.
 
 **If no inputs exist:** Ask the author: *"What shelf in the bookstore should this book live on, and what is the single most intense emotional reaction you want the reader to feel?"*
+
+**Reference files (read on demand, relative to this skill's directory):**
+- [references/genre-obligations-matrix.md](references/genre-obligations-matrix.md): read when a genre is chosen. It lists the obligatory scenes, conventions, and clichés to subvert for each genre.
 
 ## Step-by-Step Execution Protocol
 

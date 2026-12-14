@@ -35,21 +35,26 @@ StoryCraft Skills operates under a **zero-dependency, zero-network, local-only**
 
 ### Architecture Guarantees
 
-1. **Zero External Dependencies**: The project has no `dependencies` or `devDependencies` in `package.json`. All scripts use exclusively Node.js built-in modules (`node:fs`, `node:path`, `node:test`, `node:assert`). This eliminates supply chain attack vectors entirely.
+1. **Zero External Dependencies**: The project has no `dependencies` or `devDependencies` in `package.json`. Every script uses only what ships with its runtime: Node.js built-in modules (`node:fs`, `node:path`, `node:test`, `node:assert`), POSIX shell tools (`sed`, `awk`, `tr`), and the Python standard library (`os`, `re`, `pathlib`) in the Hermes plugin. This eliminates supply chain attack vectors entirely.
 
 2. **Zero Network Access**: No script, skill file, or plugin configuration makes any network call. There are no `fetch()`, `XMLHttpRequest`, `WebSocket`, `http.request()`, `curl`, or `wget` invocations anywhere in the codebase.
 
-3. **Zero Code Execution Vectors**: No use of `eval()`, `Function()`, `child_process.exec()`, `child_process.spawn()`, or dynamic code generation. All JavaScript is static, deterministic, and auditable.
+3. **Zero Code Execution Vectors**: No use of `eval()`, `Function()`, `child_process.exec()`, `child_process.spawn()`, or dynamic code generation. All JavaScript, shell, and Python is static, deterministic, and auditable.
 
 4. **Zero Telemetry**: StoryCraft does not collect, transmit, or store any telemetry, analytics, or usage data. All state files (`story-state.md`, `story-bible.md`, manuscript chapters) remain entirely local within the author's project directory.
 
 5. **Content-Only Skills**: All 23 skill files are pure markdown documents containing literary craft instructions. They cannot execute code, access the filesystem, or make system calls on their own. They are inert text consumed by the host agent.
 
+6. **Session Hook and Runtime Plugins (read-only, local)**: Some harnesses run code at session start so `using-storycraft` is always loaded. These are the only places StoryCraft code runs outside `npm test`:
+   - `hooks/session-start` (Claude Code, Cursor, Muse), run through `hooks/run-hook.cmd` on Windows. It reads `story-state.md`, `story-bible.md`, `manuscript/`, and the plugin's own `skills/using-storycraft/SKILL.md`, and prints JSON to standard output. It writes no files, makes no network call, and runs no command other than `sed`, `awk`, `tr`, `cd`, and `pwd`.
+   - `.opencode/plugins/storycraft.js`, `.pi/extensions/storycraft.js`, and `.hermes-plugin/__init__.py` read the same plugin files and hand the text to the host. They import only built-in modules.
+   - The first 150 lines of your `story-state.md` are placed into the model's context. That file is yours, but treat text pasted into it from untrusted sources the way you would treat any prompt.
+
 ### File Integrity
 
 - **Binary files**: Only `assets/storycraft-logo.jpg` (project logo, 162 KB JPEG). No other binary files exist or should exist in this repository.
-- **Executable files**: Only `tests/run-validation.sh` (a bash wrapper that runs `npm test`). No other file should have executable permissions.
-- **Plugin configurations**: All `.json` plugin manifests contain only static metadata (name, version, description, file paths). No URLs other than the project's own GitHub repository URL.
+- **Executable files**: Exactly four, and a test fails if the list changes: `hooks/session-start` (the SessionStart hook), `hooks/run-hook.cmd` (its Windows wrapper), `tests/run-validation.sh` (runs the skill validator and checks that `dist/` and `bin/` are not tracked), and `tests/test-session-hook.sh` (the hook's behavioral test). No other file should have executable permissions.
+- **Plugin configurations**: All `.json` plugin manifests contain only static metadata (name, version, description, file paths). No URLs other than the project's own GitHub repository, the maintainer's GitHub profile, and GitHub's standard privacy and terms pages (the Codex listing links to them). No manifest or script fetches any URL.
 
 ### CI/CD Security
 

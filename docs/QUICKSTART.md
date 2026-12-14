@@ -6,14 +6,17 @@ Welcome to StoryCraft Skills. This guide walks you through setting up a professi
 
 ## Step 1: Initialize Your Novel Workspace
 
-Open your terminal in your novel's project directory and run:
+Create the folders and copy the two templates from this repository into your novel's project directory:
 
 ```bash
-# Initialize templates and project structure
-npx storycraft init
+mkdir -p docs/storycraft/audits manuscript
+cp path/to/storycraft-skills/templates/story-bible.template.md story-bible.md
+cp path/to/storycraft-skills/templates/story-state.template.md story-state.md
 ```
 
-This creates the canonical project hierarchy:
+You can also skip this step: once the plugin is installed, ask your agent to "set up my novel workspace". `novel-session-memory` and `novel-lore-bible` create these files from the same templates when they are missing.
+
+This gives you the canonical project hierarchy:
 - `story-bible.md`: The permanent encyclopedia of your world, characters, magic rules, and master timeline.
 - `story-state.md`: The living checkpoint tracking active chapters, injuries, and the Next Session Bootstrap Prompt.
 - `docs/storycraft/`: Planning briefs (`pitch-brief.md`, `market-analysis.md`, `plot-architecture.md`, `chapter-roadmaps.md`).

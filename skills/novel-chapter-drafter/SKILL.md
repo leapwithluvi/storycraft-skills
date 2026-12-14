@@ -1,7 +1,7 @@
 ---
 name: novel-chapter-drafter
-description: "Use when drafting full-length chapters or multi-chapter batches — autonomously ingests story-state.md, story-bible.md, and prior manuscript files to compose cohesive 2,500–4,500 word chapters with Deep POV, sensory immersion, and subtextual dialogue."
-version: "1.0.0"
+description: "Use when the author asks to write, draft, or continue one chapter or a batch of chapters from an approved outline"
+version: "1.1.0"
 category: "drafting"
 stage: 3
 tags: ["novel", "fiction", "chapter", "drafting", "batch-writing", "manuscript", "deep-pov", "scene-and-sequel", "prose"]
@@ -79,6 +79,9 @@ During drafting, the agent actively suppresses filter words (`saw`, `heard`, `fe
 
 **If no outline exists:** Prompt the author or activate `novel-chapter-outline` before drafting to prevent wandering prose.
 
+**Reference files (read on demand, relative to this skill's directory):**
+- [references/prose-generation-mastery.md](references/prose-generation-mastery.md): read when before drafting each chapter. It holds the filter-word replacement table, the 3-beat reaction sequence, power-dynamics dialogue patterns, and cliffhanger cadence by target platform.
+
 ## Step-by-Step Execution Protocol
 
 1. **Step 1: Ingest Context & Confirm Targets**
@@ -151,5 +154,5 @@ When completing chapter drafting:
 2. Update `story-state.md` with:
    - `**Current Active Chapter:** Chapter [N+1]`
    - `**Word Count (approximate):** [Updated Total]`
-   - `## 3. Session Checkpoint & Recent Decisions`
+   - `## 4. Session Checkpoint & Recent Decisions`
 3. Generate the Next-Session Bootstrap Prompt targeting the subsequent chapter or scene.

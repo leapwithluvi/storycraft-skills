@@ -1,7 +1,7 @@
 ---
 name: novel-mega-serial-architect
-description: "Use to engineer, track, and maintain narrative consistency across ultra-long serial fiction (500 to 5,000+ chapters) — prevents memory hallucination, power inflation, dropped subplots, and character drift via hierarchical recursive ledgers."
-version: "1.0.0"
+description: "Use when planning or maintaining a very long serial (hundreds to thousands of chapters), or when power levels inflate, subplots get dropped, or characters drift across arcs"
+version: "1.1.0"
 category: "architecture"
 stage: 2
 tags: ["novel", "webnovel", "serial", "mega-serial", "litrpg", "progression", "xianxia", "multi-arc", "continuity", "state-machine"]
@@ -113,6 +113,9 @@ When a 35-chapter arc concludes:
 3. The author provides the current chapter coordinate (e.g., Chapter 450, Arc 12).
 
 **If initiating a new mega-serial:** Ask: *"What is the projected scale (e.g., 500 chapters vs. 2,000+ chapters), and what is the maximum power ceiling of your world?"*
+
+**Reference files (read on demand, relative to this skill's directory):**
+- [references/ledger-schemas.md](references/ledger-schemas.md): read when creating an Arc or Volume ledger. It holds the exact markdown templates to copy.
 
 ## Step-by-Step Execution Protocol
 

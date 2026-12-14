@@ -45,3 +45,7 @@ triage/
 story-state.md
 story-bible.md
 manuscript/
+
+# Python bytecode
+__pycache__/
+*.pyc

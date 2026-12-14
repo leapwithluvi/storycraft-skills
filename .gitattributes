@@ -17,5 +17,3 @@
 *.ico binary
 *.webp binary
 
-# Prevent accidental executable commits
-*.md -diff=lockfile

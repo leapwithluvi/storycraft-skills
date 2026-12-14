@@ -1,7 +1,7 @@
 ---
 name: novel-master-reviewer
-description: "Use to conduct exhaustive, brutally honest developmental critiques across 40 craft and commercial vectors for single chapters, multi-chapter batches, complete arcs, or full volumes — benchmarks against 10–15 industry-leading titles."
-version: "1.0.0"
+description: "Use when the author wants an honest, critical review of a chapter, batch, arc, or full volume, or asks whether a manuscript is ready for readers or publication"
+version: "1.1.0"
 category: "review"
 stage: 5
 tags: ["novel", "fiction", "review", "critique", "editor", "audit", "developmental-editing", "benchmark", "40-aspects", "commercial"]
@@ -121,6 +121,9 @@ The review cross-examines the manuscript against 10 to 15 industry-leading title
 
 **If scope is unspecified:** Ask: *"Which chapters, arc, or volume should we audit, and what is your primary target publishing platform?"*
 
+**Reference files (read on demand, relative to this skill's directory):**
+- [references/40-aspects-audit-sheet.md](references/40-aspects-audit-sheet.md): read when before scoring any review. It holds the diagnostic criteria for all 40 vectors and the profiles of the 15 benchmark titles.
+
 ## Step-by-Step Execution Protocol
 
 1. **Step 1: Ingest Manuscript & Scope Declaration**
@@ -188,5 +191,5 @@ The review cross-examines the manuscript against 10 to 15 industry-leading title
 
 Upon completing the audit:
 1. Save the document to `docs/storycraft/audits/YYYY-MM-DD-review-40-aspects-[target].md`.
-2. Update `story-state.md` under `## 3. Active Narrative Threads & Open Loops` with critical revision items.
+2. Update `story-state.md` under `## 2. Active Plot Threads & Stakes` (in the *Unresolved Questions / Open Loops* list) with critical revision items.
 3. Route the author to `novel-scene-beater` or `novel-prose-stylist` to execute the prescriptive rewrites.

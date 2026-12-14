@@ -1,7 +1,7 @@
 ---
 name: novel-market-analyst
-description: "Use to analyze commercial viability, reader demographics, and genre trends across physical print and digital novel platforms (Royal Road, Webnovel, Wattpad, Amazon KDP, KBM/Fizzo, Substack) — formulates platform positioning, monetization models, and conducts competitive market research."
-version: "1.0.0"
+description: "Use when choosing a publishing platform or format (print, Royal Road, Webnovel, Wattpad, Amazon KDP, KBM/Fizzo, Substack), deciding on monetization, or comparing a concept against competing titles"
+version: "1.1.0"
 category: "ideation"
 stage: 1
 tags: ["novel", "fiction", "market-analysis", "publishing", "webnovel", "kdp", "royal-road", "wattpad", "monetization", "trends"]
@@ -98,6 +98,10 @@ When connected to web search or browser capabilities, the agent executes targete
 - The author's personal goals: Is the primary goal maximum readership volume, passive monthly income, artistic literary prestige, or traditional bookstore distribution?
 
 **If no inputs exist:** Ask the author about their publishing ambitions, target audience, and preferred reading platforms.
+
+**Reference files (read on demand, relative to this skill's directory):**
+- [references/publishing-platforms-deep-dive.md](references/publishing-platforms-deep-dive.md): read when positioning for a platform. It covers audience, word counts, chapter and release constraints, and monetization for print, Royal Road, Webnovel, Wattpad, KDP, KBM/Fizzo, and Substack; it is also the offline fallback when browsing is unavailable.
+- [references/live-browser-analysis-protocol.md](references/live-browser-analysis-protocol.md): read when the author asks for current market data (trending titles, comps from the last 12–24 months, tag and blurb research) and browsing or search tools are available. Follow its permission note first.
 
 ## Step-by-Step Execution Protocol
 

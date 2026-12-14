@@ -1,7 +1,7 @@
 ---
 name: novel-dialogue-subtext
-description: "Use when drafting or editing dialogue to eradicate expository, on-the-nose exchanges — crafts layered subtext, distinct character idiolects, conversational power dynamics, and tactical conversational maneuvers."
-version: "1.0.0"
+description: "Use when dialogue is on-the-nose or expository, when every character sounds the same, or when a conversation needs subtext and power dynamics"
+version: "1.1.0"
 category: "style"
 stage: 4
 tags: ["novel", "fiction", "dialogue", "subtext", "voice", "idiolect", "conversation", "power-dynamics", "subtextual"]
@@ -152,5 +152,5 @@ Adverbs attached to dialogue tags (`he said angrily`, `she said sarcastically`) 
 
 When completing dialogue polishing:
 1. Update character dossiers in `story-bible.md` under `## 2. Character Profiles` with any newly coined slang, metaphors, or secrets established in dialogue.
-2. Record any newly broken or formed allegiances in `story-state.md` under `## 3. Session Checkpoint & Recent Decisions`.
+2. Record any newly broken or formed allegiances in `story-state.md` under `## 4. Session Checkpoint & Recent Decisions`.
 3. Set the Next Session Bootstrap Prompt toward prose rhythm styling (`novel-prose-stylist`) or pacing diagnosis (`novel-pacing-doctor`).

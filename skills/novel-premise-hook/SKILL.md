@@ -1,7 +1,7 @@
 ---
 name: novel-premise-hook
-description: "Use when developing the foundational concept for a novel — crafts high-concept premises, compelling loglines, central dramatic questions, and opening hooks that seize reader attention from page one."
-version: "1.0.0"
+description: "Use when a novel lacks a one-sentence concept, a logline, a central dramatic question, or an opening that grabs the reader on page one"
+version: "1.1.0"
 category: "ideation"
 stage: 1
 tags: ["novel", "fiction", "premise", "logline", "hook", "concept", "ideation"]

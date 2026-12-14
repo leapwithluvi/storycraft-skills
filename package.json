@@ -1,13 +1,15 @@
 {
-  "name": "storycraft-skills",
-  "version": "1.0.0",
-  "description": "Professional AI agent skills for novel writing craft — universal multiplatform compatibility",
+  "name": "storycraft",
+  "version": "1.1.0",
+  "description": "Professional novel-writing skills for coding agents: 23 literary craft skills from premise to continuity, for Claude Code, Codex, Cursor, Gemini CLI, and more",
   "type": "module",
-  "main": "index.js",
+  "main": ".opencode/plugins/storycraft.js",
   "scripts": {
-    "test": "node --test tests/skill-structure.test.mjs && node scripts/validate-skills.mjs",
+    "test": "node --test tests/skill-structure.test.mjs tests/manifests.test.mjs && node scripts/validate-skills.mjs && bash tests/test-session-hook.sh",
     "validate": "node scripts/validate-skills.mjs",
-    "bump-version": "bash scripts/bump-version.sh"
+    "bump-version": "node scripts/bump-version.mjs",
+    "check-version": "node scripts/bump-version.mjs --check",
+    "sync-descriptions": "node scripts/sync-context-files.mjs"
   },
   "keywords": [
     "pi-package",
@@ -35,6 +37,10 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/leapwithluvi/storycraft-skills"
+  },
+  "homepage": "https://github.com/leapwithluvi/storycraft-skills#readme",
+  "bugs": {
+    "url": "https://github.com/leapwithluvi/storycraft-skills/issues"
   },
   "engines": {
     "node": ">=18.0.0"

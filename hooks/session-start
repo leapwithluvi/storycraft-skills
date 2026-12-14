@@ -1,0 +1,107 @@
+#!/bin/sh
+# SessionStart hook for the StoryCraft plugin.
+#
+# Always injects something, so skill routing never depends on the model
+# guessing from a description:
+#   1. story-state.md present            -> full using-storycraft skill + state
+#   2. story-bible.md or manuscript/     -> full using-storycraft skill
+#      present (novel project, no state)    (the skill creates story-state.md)
+#   3. anything else                     -> a short pointer (a few lines), so
+#                                           coding sessions stay uncluttered
+#
+# Output format differs per harness (the JSON-shape detection follows the
+# pattern used by obra/superpowers, MIT; see THIRD_PARTY_NOTICES.md).
+
+set -eu
+
+# A SessionStart hook can run with an empty or broken PATH. Make sure the
+# standard utilities used below (wc, head, tr, sed, awk) can still be found.
+PATH="${PATH:+$PATH:}/usr/bin:/bin"
+export PATH
+
+case "$0" in
+  */*|*\\*) SCRIPT_DIR="${0%[/\\]*}" ;;
+  *) SCRIPT_DIR="." ;;
+esac
+PLUGIN_ROOT="${SCRIPT_DIR}/.."
+
+PROJECT_DIR="${CLAUDE_PROJECT_DIR:-$PWD}"
+
+# Some harnesses (Cursor, Muse) start plugin hooks from the plugin root rather
+# than the user's workspace. If the "project" resolves to the plugin itself,
+# the real workspace is unknown, so fall through to the short pointer tier.
+# (cd and pwd -P are shell builtins; no external command is involved.)
+project_real=$(cd "$PROJECT_DIR" 2>/dev/null && pwd -P) || project_real=""
+plugin_real=$(cd "$PLUGIN_ROOT" 2>/dev/null && pwd -P) || plugin_real=""
+if [ -n "$project_real" ] && [ "$project_real" = "$plugin_real" ]; then
+  PROJECT_DIR="/nonexistent-storycraft-workspace"
+fi
+STATE_FILE="${PROJECT_DIR}/story-state.md"
+SKILL_FILE="${PLUGIN_ROOT}/skills/using-storycraft/SKILL.md"
+
+[ -r "$SKILL_FILE" ] || exit 0
+
+nl='
+'
+if [ -r "$STATE_FILE" ]; then
+  # Maximum number of story-state.md lines injected, to keep context small.
+  MAX_STATE_LINES=150
+  state_total=$(wc -l < "$STATE_FILE" | tr -d ' ')
+  state_text=$(head -n "$MAX_STATE_LINES" "$STATE_FILE")
+  if [ "$state_total" -gt "$MAX_STATE_LINES" ]; then
+    state_text="${state_text}
+[... story-state.md truncated at ${MAX_STATE_LINES} of ${state_total} lines; read the file for the rest ...]"
+  fi
+  novel_note="this folder is a novel project (story-state.md found). Resume from the saved story state."
+  state_block="${nl}${nl}## Current story-state.md${nl}${nl}${state_text}"
+elif [ -e "${PROJECT_DIR}/story-bible.md" ] || [ -d "${PROJECT_DIR}/manuscript" ]; then
+  novel_note="this folder is a novel project (story-bible.md or manuscript/ found) with no story-state.md yet. Create it as the skill directs."
+  state_block=""
+else
+  novel_note=""
+fi
+
+if [ -n "$novel_note" ]; then
+  # The injected copy has no file location of its own, and the model's working
+  # directory is the novel project, so tell it where the plugin lives. Without
+  # this, "references/..." links and template copies cannot be resolved.
+  dir_note=""
+  if [ -n "$plugin_real" ]; then
+    dir_note="${nl}StoryCraft plugin directory: ${plugin_real}${nl}A skill's references/ links resolve against ${plugin_real}/skills/<skill-name>/ and the project templates live in ${plugin_real}/templates/.${nl}"
+  fi
+  # Skill body without its YAML frontmatter.
+  skill_text=$(awk 'BEGIN{n=0} /^---[[:space:]]*$/ && n<2 {n++; next} n>=2 {print}' "$SKILL_FILE")
+  context="<EXTREMELY_IMPORTANT>${nl}StoryCraft: ${novel_note} The using-storycraft skill is already loaded below; follow it and do not load it again.${nl}${dir_note}${nl}${skill_text}${state_block}${nl}</EXTREMELY_IMPORTANT>"
+else
+  context="<EXTREMELY_IMPORTANT>${nl}StoryCraft skills are installed. When the user wants to write, plan, draft, review, or continue fiction or a novel, invoke the using-storycraft skill first, before any other response. Otherwise ignore this note.${nl}</EXTREMELY_IMPORTANT>"
+fi
+
+# JSON-escape with tr/sed (identical behavior on GNU, BSD, and busybox):
+# drop CR, escape backslash, quote and tab per line, then join lines with a
+# literal \n. awk is used only for joining, never for escaping.
+tab=$(printf '\t')
+escaped=$(printf '%s\n' "$context" | tr -d '\r' \
+  | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g' -e "s/${tab}/\\\\t/g" \
+  | awk '{ printf "%s%s", (NR > 1 ? "\\n" : ""), $0 }')
+
+emit_json() {
+  trap '' PIPE
+  # shellcheck disable=SC2059 # every caller passes a literal format string
+  printf "$@" 2>/dev/null || true
+}
+
+if [ -n "${CURSOR_PLUGIN_ROOT:-}" ]; then
+  # Cursor expects additional_context (snake_case).
+  emit_json '{\n  "additional_context": "%s"\n}\n' "$escaped"
+elif [ -n "${MUSE_PLUGIN_ROOT:-}" ]; then
+  # Muse reads the Claude-style nested form.
+  emit_json '{\n  "hookSpecificOutput": {\n    "hookEventName": "SessionStart",\n    "additionalContext": "%s"\n  }\n}\n' "$escaped"
+elif [ -n "${CLAUDE_PLUGIN_ROOT:-}" ] && [ -z "${COPILOT_CLI:-}" ]; then
+  # Claude Code expects hookSpecificOutput.additionalContext.
+  emit_json '{\n  "hookSpecificOutput": {\n    "hookEventName": "SessionStart",\n    "additionalContext": "%s"\n  }\n}\n' "$escaped"
+else
+  # Copilot CLI and other platforms: SDK-standard top-level field.
+  emit_json '{\n  "additionalContext": "%s"\n}\n' "$escaped"
+fi
+
+exit 0

@@ -1,7 +1,7 @@
 ---
 name: novel-sensory-immersion
-description: "Use when drafting or polishing descriptions to eradicate generic visual-only prose — incorporates the 5+1 Sensory Framework (sound, smell, taste, tactile texture, thermal dynamics, and visceral proprioception) to make scenes tangible and evocative."
-version: "1.0.0"
+description: "Use when a scene reads like a white room, with visual description only and no sound, smell, touch, temperature, or body sensation"
+version: "1.1.0"
 category: "drafting"
 stage: 3
 tags: ["novel", "fiction", "sensory", "immersion", "prose", "description", "atmosphere", "tactile", "visceral"]
@@ -127,6 +127,6 @@ Sensory details must always be filtered through the POV character's psychologica
 ## Session State Hook
 
 When completing sensory immersion work:
-1. Note any recurring sensory motifs (e.g., the smell of bitter chicory, the sound of harbor pilings, the character's phantom wound pain) in `story-bible.md` under `## 6. Motifs, Themes & Symbolic Echoes`.
+1. Note any recurring sensory motifs (e.g., the smell of bitter chicory, the sound of harbor pilings, the character's phantom wound pain) in `story-bible.md` under `## 6. Recurring Motifs & Symbols`.
 2. Update `story-state.md` with any environmental conditions that carry into the next scene (e.g., wet clothes, frostbite, smoke inhalation).
 3. Set the Next Session Bootstrap Prompt toward Deep POV refinement (`novel-deep-pov`) or dialogue styling (`novel-dialogue-subtext`).

@@ -1,6 +1,40 @@
 {
   "name": "storycraft",
-  "version": "1.0.0",
-  "description": "StoryCraft novel writing skills for Kimi Code.",
-  "skillsDir": "skills"
+  "version": "1.1.0",
+  "description": "Professional novel-writing methodology for coding agents: 23 literary craft skills from premise to continuity, with persistent story state.",
+  "author": {
+    "name": "Luvi Aprilyansyah Gabriel",
+    "email": "itsluvi13@gmail.com"
+  },
+  "homepage": "https://github.com/leapwithluvi/storycraft-skills",
+  "repository": "https://github.com/leapwithluvi/storycraft-skills",
+  "license": "MIT",
+  "keywords": [
+    "novel-writing",
+    "fiction",
+    "creative-writing",
+    "storytelling",
+    "skills",
+    "worldbuilding",
+    "deep-pov",
+    "editing",
+    "workflow"
+  ],
+  "skills": "./skills/",
+  "sessionStart": {
+    "skill": "using-storycraft"
+  },
+  "skillInstructions": "Kimi Code tool mapping for StoryCraft skills:\n\n- When a StoryCraft skill asks you to present structured choices with concrete options, call Kimi Code's `AskUserQuestion` tool instead of rendering plain text, unless `AskUserQuestion` is unavailable or the session is in auto permission mode. Ask open-ended creative questions in plain assistant text.\n- For `AskUserQuestion`, provide 1 question with 2-4 concrete options when possible. Put the recommended option first and suffix its label with `(Recommended)`.\n- When a StoryCraft skill refers to the `Skill` tool, use Kimi Code's native `Skill` tool.\n- Use Kimi Code's `Read`, `Write`, `Edit`, `Bash`, `Grep`, and `Glob` tools by their actual exposed names to read and update `story-state.md`, `story-bible.md`, and manuscript files.",
+  "interface": {
+    "displayName": "StoryCraft",
+    "shortDescription": "Novel-writing craft skills for coding agents",
+    "longDescription": "Use StoryCraft to guide agent work through brainstorming, premise and character design, plotting, chapter outlines, drafting with Deep POV, dialogue and prose polish, developmental review, and continuity checks across a persistent story state.",
+    "developerName": "Luvi Aprilyansyah Gabriel",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/leapwithluvi/storycraft-skills"
+  }
 }

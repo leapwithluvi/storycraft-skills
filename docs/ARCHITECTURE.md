@@ -19,19 +19,20 @@ StoryCraft Skills follows four immutable architectural pillars modeled after pro
 
 ```text
 storycraft-skills/
-├── .agents/plugins/             # Antigravity agent plugin manifests
 ├── .antigravity-plugin/         # Antigravity plugin manifest (plugin.json)
-├── .claude-plugin/              # Claude Code plugin manifest (plugin.json)
-├── .codex-plugin/               # OpenAI Codex marketplace manifest (manifest.json)
+├── .claude-plugin/              # Claude Code plugin + marketplace manifests
+├── .agents/plugins/             # Codex marketplace manifest (marketplace.json)
+├── .codex-plugin/               # OpenAI Codex plugin manifest (plugin.json)
 ├── .cursor-plugin/              # Cursor marketplace manifest (plugin.json)
 ├── .devin-plugin/               # Devin plugin manifest
-├── .hermes-plugin/              # Hermes plugin manifest
+├── .hermes-plugin/              # Hermes plugin (plugin.yaml + __init__.py bootstrap)
 ├── .kimi-plugin/                # Kimi plugin manifest
-├── .muse-plugin/                # Muse plugin manifest
-├── .opencode/                   # OpenCode installation and extension configs
+├── .muse-plugin/                # Muse plugin + marketplace manifests
+├── .opencode/                   # OpenCode plugin (plugins/storycraft.js) and install guide
 ├── .pi/                         # Pi extension package
+├── hooks/                       # SessionStart hook (Claude Code, Cursor, Muse): full skill + state in novel projects, short pointer elsewhere
 ├── docs/                        # Architecture, quickstart, and design specs
-├── scripts/                     # Developer utilities (validate-skills.mjs, bump-version.sh)
+├── scripts/                     # Developer utilities (validate-skills.mjs, bump-version.mjs, sync-context-files.mjs)
 ├── tests/                       # Automated validation and verification test suite
 ├── skills/                      # 23 Canonical Skills (Single Source of Truth)
 │   ├── novel-brainstorming/
@@ -134,7 +135,7 @@ StoryCraft solves this through a dual-file state persistence architecture:
 
 ## 5. Verification & Testing
 
-Every skill undergoes automated validation via `npm test` or `./tests/run-validation.sh`:
+Every skill undergoes automated validation via `npm test` (the full suite) or `./tests/run-validation.sh` (the skill validator plus a check that `dist/` and `bin/` are not tracked):
 - Validates opening/closing YAML frontmatter delimiters.
 - Verifies `name` and `description` properties.
 - Checks presence of all 9 canonical sections.

@@ -47,15 +47,18 @@ The YAML header at the top of `SKILL.md` must adhere to this exact schema:
 ```yaml
 ---
 name: novel-<skill-slug>
-description: "<Clear, action-oriented 1-3 sentence summary of when and how the agent must invoke this skill>"
-version: "1.0.0"
+description: "Use when <the situations, symptoms, or phrases that signal this skill applies>"
+version: "<plugin version, set by npm run bump-version>"
 category: "ideation | plotting | drafting | style | revision | continuity | auxiliary"
 stage: 0 | 1 | 2 | 3 | 4 | 5 | 6
 tags: ["novel", "fiction", "<craft-tag>", "<optional-tags>"]
 ---
 ```
 
-- `name` MUST start with `novel-`.
+- `name` MUST start with `novel-` (the `using-storycraft` orchestrator is the only exception).
+- `description` says only **when** to use the skill: start with "Use when", name the symptoms and keywords an author would actually type, keep it on one line in double quotes (single quotes inside), and stay under 300 characters. Never summarize the skill's workflow: an agent that reads a workflow summary follows it instead of reading the skill, and on harnesses without a hook the description is the only trigger.
+- After changing a description, run `npm run sync-descriptions` so `CLAUDE.md` and `AGENTS.md` stay identical to it. A test fails if they drift.
+- `version` always equals the plugin version in `package.json`. Skills are not versioned independently: do not edit it by hand, run `npm run bump-version -- <version>` and it updates every skill together with the manifests. A new skill starts at the current plugin version.
 - `stage` must be an integer between `0` and `6`.
 - `category` must match one of the 7 official categories.
 
@@ -89,6 +92,9 @@ Create `skills/novel-romance-rivalry/SKILL.md` populated with all 9 required sec
 - **Literary Rigor**: Ground instructions in established narrative craft (e.g., K.M. Weiland, Robert McKee, John Gardner, Donald Maass, Jim Butcher, Brandon Sanderson).
 - **Proactive & Actionable**: Tell the agent *exactly* what actions to take, what questions to ask, and what pitfalls to avoid.
 - **Rich Before/After Examples**: Include at least two detailed before-and-after transformations comparing generic, flat writing with craft-polished prose.
+- **Link every reference file**: put heavy material in `skills/<name>/references/` and link each file from `SKILL.md` at the step that needs it, as `[references/x.md](references/x.md)`. A reference file that `SKILL.md` never names is never read, and a test fails on it.
+- **Match the templates exactly**: when a skill tells the agent to update `story-state.md` or `story-bible.md`, use the exact headings from `templates/`. A test checks every backticked `## ...` heading against the templates.
+- **Keep skills under 20,000 bytes**: Claude Code truncates larger skills after compaction. The `using-storycraft` bootstrap is injected into every session, so it has a tighter 8,000-byte budget.
 - **Prohibit AI Tropes**: Explicitly ban lazy AI tendencies (filter words, smiling nodders, talking heads, unmotivated soap opera confessions).
 
 ---
@@ -118,6 +124,20 @@ The test runner will verify:
 - Presence of all 9 mandatory sections.
 - Body length adequacy (minimum 80 lines of substantive craft instructions).
 - No placeholder or unfinished TODO tokens.
+- Every plugin manifest (Claude, Cursor, Codex, Devin, Kimi, Antigravity, Muse, Hermes, Gemini, and the marketplace files) agrees on version and plugin name, and every path they reference exists.
+- Muse's explicit skill list matches the `skills/` directories.
+- The SessionStart hook (`hooks/session-start`) always injects (full skill in a novel project, short pointer elsewhere) and emits valid JSON per harness (`tests/test-session-hook.sh`).
+
+## Releasing
+
+All version numbers live in the manifests listed in `.version-bump.json`. Never edit them by hand:
+
+```bash
+npm run check-version          # show every version and detect drift
+npm run bump-version -- 1.1.0  # bump every manifest, then audit for missed files
+```
+
+If you add a new harness manifest, add it to `.version-bump.json`; the manifest test fails until you do. Skill frontmatter versions are covered by the `skills/*/SKILL.md` entry.
 
 ---
 

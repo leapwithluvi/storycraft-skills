@@ -1,7 +1,7 @@
 ---
 name: novel-worldbuilder
-description: "Use when designing fictional worlds, settings, magic systems, technology levels, social hierarchies, and sensory environments for a novel — ensures worlds feel lived-in, organically integrated into plot, and free of encyclopedic info-dumps."
-version: "1.0.0"
+description: "Use when a setting, magic system, technology, culture, or social hierarchy is missing, generic, inconsistent, or being explained in info-dumps"
+version: "1.1.0"
 category: "ideation"
 stage: 1
 tags: ["novel", "fiction", "worldbuilding", "setting", "magic-system", "lore", "atmosphere"]
@@ -64,7 +64,7 @@ A great setting is never a passive backdrop. It:
 
 **Before executing this skill, check for:**
 - `story-state.md` (active genre, primary characters, and central conflict).
-- Existing `story-bible.md` under `## 3. Worldbuilding & Setting Rules`.
+- Existing `story-bible.md` under `## 3. Worldbuilding`.
 - Core premise from `novel-premise-hook`.
 
 **If no inputs exist:**
@@ -137,9 +137,10 @@ A great setting is never a passive backdrop. It:
 ## Session State Hook
 
 When completing worldbuilding or updating setting parameters:
-1. Update `templates/story-bible.template.md` (or the project's `story-bible.md`) under:
-   - `## 3. Worldbuilding & Setting Rules`
-   - `## 4. Magic, Technology & Power Systems`
-   - `## 5. Key Locations & Sensory Anchors`
+1. Update the project's `story-bible.md` under `## 3. Worldbuilding`, in the matching subsections:
+   - `### Geography & Setting` (locations and their sensory signatures)
+   - `### Social & Political Structure`
+   - `### Magic / Technology System`
+   - `### Flora, Fauna & Environment`
 2. Update `story-state.md` with any newly canonized factions, resources, or environmental pressures.
 3. Formulate the Next Session Bootstrap Prompt directing the author toward character creation (`novel-character-architect`) or plot structuring (`novel-plot-architect`).

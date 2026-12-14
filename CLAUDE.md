@@ -5,67 +5,67 @@
 
 ## Stage 0
 
-- **using-storycraft**: Use at the start of any novel-writing session or when the author is unsure what step to take next — inspects project state, diagnoses narrative bottlenecks, routes execution, and manages the end-to-end autonomous novel pipeline with hard-gate approvals.
+- **using-storycraft**: Use when starting any session in a novel project, or when the user wants to write, plan, resume, or revise fiction or is unsure what to do next, before any other response
   - Skill file: `skills/using-storycraft/SKILL.md`
-- **novel-brainstorming**: Use before designing outlines or drafting prose — conducts a disciplined Socratic interview to explore core thematic intent, tone, emotional resonance, comparable titles (comps), target audience, and high-concept story seeds.
+- **novel-brainstorming**: Use when a novel idea is still a raw spark, before designing outlines or drafting prose, or when the author needs help finding theme, tone, comparable titles, and audience
   - Skill file: `skills/novel-brainstorming/SKILL.md`
-- **novel-session-memory**: Use to maintain persistent narrative state across AI sessions, token window limits, and project pauses — manages story-state.md, tracks active chapters and character conditions, and generates zero-latency resume bootstrap prompts.
+- **novel-session-memory**: Use when ending, pausing, or resuming a writing session, when context is running out, or when story-state.md is missing, stale, or contradicts the manuscript
   - Skill file: `skills/novel-session-memory/SKILL.md`
 
 ## Stage 1
 
-- **novel-market-analyst**: Use to analyze commercial viability, reader demographics, and genre trends across physical print and digital novel platforms (Royal Road, Webnovel, Wattpad, Amazon KDP, KBM/Fizzo, Substack) — formulates platform positioning, monetization models, and conducts competitive market research.
+- **novel-market-analyst**: Use when choosing a publishing platform or format (print, Royal Road, Webnovel, Wattpad, Amazon KDP, KBM/Fizzo, Substack), deciding on monetization, or comparing a concept against competing titles
   - Skill file: `skills/novel-market-analyst/SKILL.md`
-- **novel-genre-specialist**: Use when calibrating a novel to specific genre conventions, reader expectations, obligatory scenes, and trope subversions — covers Fantasy, Sci-Fi, Mystery, Thriller, Romance, Horror, Historical, and Webnovel/LitRPG genres.
+- **novel-genre-specialist**: Use when a novel's genre is chosen or unclear, when readers of that genre expect obligatory scenes, or when the author wants to subvert tropes (fantasy, sci-fi, mystery, thriller, romance, horror, historical, LitRPG)
   - Skill file: `skills/novel-genre-specialist/SKILL.md`
-- **novel-premise-hook**: Use when developing the foundational concept for a novel — crafts high-concept premises, compelling loglines, central dramatic questions, and opening hooks that seize reader attention from page one.
+- **novel-premise-hook**: Use when a novel lacks a one-sentence concept, a logline, a central dramatic question, or an opening that grabs the reader on page one
   - Skill file: `skills/novel-premise-hook/SKILL.md`
-- **novel-character-architect**: Use when designing complex, psychologically coherent characters — constructs the Want vs. Need engine, the Lie They Believe, the Origin Wound (Ghost), internal contradictions, and foil dynamics to sustain narrative arcs.
+- **novel-character-architect**: Use when characters feel flat or interchangeable, motivation is unclear, or a protagonist needs a want, a need, a lie, a wound, contradictions, and foils
   - Skill file: `skills/novel-character-architect/SKILL.md`
-- **novel-worldbuilder**: Use when designing fictional worlds, settings, magic systems, technology levels, social hierarchies, and sensory environments for a novel — ensures worlds feel lived-in, organically integrated into plot, and free of encyclopedic info-dumps.
+- **novel-worldbuilder**: Use when a setting, magic system, technology, culture, or social hierarchy is missing, generic, inconsistent, or being explained in info-dumps
   - Skill file: `skills/novel-worldbuilder/SKILL.md`
 
 ## Stage 2
 
-- **novel-plot-architect**: Use when designing macro-level story architecture, structural acts, major turning points, pinch points, and thematic climaxes — supports Three-Act/Nine-Block, Save the Cat Writes a Novel, Dan Wells 7-Point, and Kishōtenketsu.
+- **novel-plot-architect**: Use when a novel needs its overall structure, act breaks, turning points, or midpoint (Three-Act, Save the Cat, 7-Point, Kishotenketsu), or when the plot feels shapeless
   - Skill file: `skills/novel-plot-architect/SKILL.md`
-- **novel-twist-architect**: Use when engineering shocking, airtight plot twists, red herrings, misdirection, and climactic reveals — applies the Fair-Play Clue Protocol, Recontextualization Mechanics, and Aristotelian Peripeteia & Anagnorisis.
+- **novel-twist-architect**: Use when planning a plot twist, reveal, red herring, or misdirection, or when a twist feels unfair, obvious, or unearned
   - Skill file: `skills/novel-twist-architect/SKILL.md`
-- **novel-mega-serial-architect**: Use to engineer, track, and maintain narrative consistency across ultra-long serial fiction (500 to 5,000+ chapters) — prevents memory hallucination, power inflation, dropped subplots, and character drift via hierarchical recursive ledgers.
+- **novel-mega-serial-architect**: Use when planning or maintaining a very long serial (hundreds to thousands of chapters), or when power levels inflate, subplots get dropped, or characters drift across arcs
   - Skill file: `skills/novel-mega-serial-architect/SKILL.md`
-- **novel-chapter-outline**: Use when decomposing structural acts into granular, chapter-by-chapter roadmaps — defines chapter goals, points of view, scene/sequel balance, emotional shifts (+/-), and irresistible cliffhangers or thematic resonances.
+- **novel-chapter-outline**: Use when turning a plot structure into a chapter-by-chapter roadmap, or when chapters lack a goal, a POV, an emotional shift, or a hook ending
   - Skill file: `skills/novel-chapter-outline/SKILL.md`
 
 ## Stage 3
 
-- **novel-chapter-drafter**: Use when drafting full-length chapters or multi-chapter batches — autonomously ingests story-state.md, story-bible.md, and prior manuscript files to compose cohesive 2,500–4,500 word chapters with Deep POV, sensory immersion, and subtextual dialogue.
+- **novel-chapter-drafter**: Use when the author asks to write, draft, or continue one chapter or a batch of chapters from an approved outline
   - Skill file: `skills/novel-chapter-drafter/SKILL.md`
-- **novel-scene-beater**: Use when drafting or revising granular scene beats within a chapter — applies Jim Butcher's Scene & Sequel dynamics, 'In Late, Out Early' editing, micro-tension injection, and conflict escalation.
+- **novel-scene-beater**: Use when a scene drafts flat, starts too early, ends too late, or lacks conflict and tension, or when breaking a chapter into scene beats
   - Skill file: `skills/novel-scene-beater/SKILL.md`
-- **novel-deep-pov**: Use when drafting or editing prose to eliminate psychic distance — removes sensory filter words ('she saw', 'he felt', 'she wondered'), merges authorial voice into character consciousness, and grounds perceptions in somatic immediacy.
+- **novel-deep-pov**: Use when prose feels distant or reads like narration, with filter words ('she saw', 'he felt', 'she wondered'), thought tags, or head-hopping
   - Skill file: `skills/novel-deep-pov/SKILL.md`
-- **novel-sensory-immersion**: Use when drafting or polishing descriptions to eradicate generic visual-only prose — incorporates the 5+1 Sensory Framework (sound, smell, taste, tactile texture, thermal dynamics, and visceral proprioception) to make scenes tangible and evocative.
+- **novel-sensory-immersion**: Use when a scene reads like a white room, with visual description only and no sound, smell, touch, temperature, or body sensation
   - Skill file: `skills/novel-sensory-immersion/SKILL.md`
 
 ## Stage 4
 
-- **novel-dialogue-subtext**: Use when drafting or editing dialogue to eradicate expository, on-the-nose exchanges — crafts layered subtext, distinct character idiolects, conversational power dynamics, and tactical conversational maneuvers.
+- **novel-dialogue-subtext**: Use when dialogue is on-the-nose or expository, when every character sounds the same, or when a conversation needs subtext and power dynamics
   - Skill file: `skills/novel-dialogue-subtext/SKILL.md`
-- **novel-prose-stylist**: Use when polishing draft prose for musical cadence, sentence-length variety, active verb vigor, precision nouns, and metaphorical freshness — eliminates verbal bloat, clichés, and mechanical phrasing.
+- **novel-prose-stylist**: Use when polishing prose that has repetitive sentence lengths, weak verbs, vague nouns, clichés, or stale metaphors
   - Skill file: `skills/novel-prose-stylist/SKILL.md`
 
 ## Stage 5
 
-- **novel-master-reviewer**: Use to conduct exhaustive, brutally honest developmental critiques across 40 craft and commercial vectors for single chapters, multi-chapter batches, complete arcs, or full volumes — benchmarks against 10–15 industry-leading titles.
+- **novel-master-reviewer**: Use when the author wants an honest, critical review of a chapter, batch, arc, or full volume, or asks whether a manuscript is ready for readers or publication
   - Skill file: `skills/novel-master-reviewer/SKILL.md`
-- **novel-pacing-doctor**: Use when diagnosing narrative drag, saggy middles, or rushed climaxes — calculates scene-to-sequel compression ratios, audits tension curves, and injects micro-deadlines and narrative ticking clocks.
+- **novel-pacing-doctor**: Use when a story drags, the middle sags, scenes feel too long or too rushed, or tension flattens before the climax
   - Skill file: `skills/novel-pacing-doctor/SKILL.md`
-- **novel-structural-editor**: Use when executing developmental and structural manuscript audits — tracks setup-and-payoff matrices, audits Chekhov's guns, detects plot holes and motivational inconsistencies, and ensures thematic cohesion across the narrative arc.
+- **novel-structural-editor**: Use when auditing a manuscript for plot holes, dropped setups, unpaid Chekhov's guns, unmotivated character choices, or a theme that does not hold together
   - Skill file: `skills/novel-structural-editor/SKILL.md`
 
 ## Stage 6
 
-- **novel-continuity-checker**: Use when auditing chapters for factual inconsistencies, timeline contradictions, character physical drift, inventory leaks, and magic rule violations — compares draft text against the canonical Story Bible.
+- **novel-continuity-checker**: Use when checking drafted chapters for contradictions in timeline, character appearance, injuries, inventory, location, or magic rules against the story bible
   - Skill file: `skills/novel-continuity-checker/SKILL.md`
-- **novel-lore-bible**: Use when creating, expanding, and curating the comprehensive project story bible — organizes relational character dossiers, world laws, chronological timelines, faction hierarchies, and thematic motifs into a single canonical source of truth.
+- **novel-lore-bible**: Use when creating or updating story-bible.md, or when new canon (characters, places, rules, dates) appears in a draft and must be recorded
   - Skill file: `skills/novel-lore-bible/SKILL.md`

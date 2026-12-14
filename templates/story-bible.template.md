@@ -77,7 +77,9 @@
 - **Culture & Customs:** [Religions, festivals, taboos, social norms]
 - **Conflicts & Tensions:** [Between groups, ideologies, factions]
 
-### Magic / Technology System (if applicable)
+### Magic / Technology System
+
+<!-- Skip this subsection if the story has no magic or special technology. -->
 
 | Element | Detail |
 |---------|--------|

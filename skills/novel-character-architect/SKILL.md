@@ -1,7 +1,7 @@
 ---
 name: novel-character-architect
-description: "Use when designing complex, psychologically coherent characters — constructs the Want vs. Need engine, the Lie They Believe, the Origin Wound (Ghost), internal contradictions, and foil dynamics to sustain narrative arcs."
-version: "1.0.0"
+description: "Use when characters feel flat or interchangeable, motivation is unclear, or a protagonist needs a want, a need, a lie, a wound, contradictions, and foils"
+version: "1.1.0"
 category: "ideation"
 stage: 1
 tags: ["novel", "fiction", "character", "psychology", "flaw", "arc", "voice", "protagonist", "antagonist"]
@@ -65,10 +65,13 @@ Never introduce a secondary character without giving them a thematic purpose rel
 
 **Before executing this skill, check for:**
 - `story-state.md` (active novel concept, genre, and world environment).
-- `story-bible.md` under `## 2. Character Profiles & Ensembles`.
+- `story-bible.md` under `## 2. Character Profiles`.
 - Core premise from `novel-premise-hook` and world conditions from `novel-worldbuilder`.
 
 **If no inputs exist:** Ask the author for the character's primary vocation, greatest regret, and what they would kill or die to protect.
+
+**Reference files (read on demand, relative to this skill's directory):**
+- [references/character-engine-psychology.md](references/character-engine-psychology.md): read when building or repairing a character's Origin Wound, Lie, Want, Need, contradiction, or foil. It defines each part of the character engine with examples.
 
 ## Step-by-Step Execution Protocol
 
@@ -142,8 +145,8 @@ Never introduce a secondary character without giving them a thematic purpose rel
 ## Session State Hook
 
 When completing character architecture:
-1. Update `templates/story-bible.template.md` (or the project's `story-bible.md`) under:
-   - `## 2. Character Profiles & Ensembles`
+1. Update the project's `story-bible.md` under:
+   - `## 2. Character Profiles`
    - Formulate protagonist, antagonist, and key foils.
 2. Record character Lie, Want, and Need in `story-state.md` under `## 2. Active Plot Threads & Stakes`.
 3. Set the Next Session Bootstrap Prompt toward plotting (`novel-plot-architect`) to design beats that specifically test this character's Lie.

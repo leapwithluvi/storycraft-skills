@@ -1,11 +1,66 @@
 {
-  "currentVersion": "1.0.0",
   "files": [
-    "package.json",
-    ".antigravity-plugin/plugin.json",
-    ".cursor-plugin/plugin.json",
-    ".claude-plugin/plugin.json",
-    ".codex-plugin/plugin.json",
-    "gemini-extension.json"
-  ]
+    {
+      "path": "package.json",
+      "field": "version"
+    },
+    {
+      "path": ".hermes-plugin/plugin.yaml",
+      "field": "version"
+    },
+    {
+      "path": ".claude-plugin/plugin.json",
+      "field": "version"
+    },
+    {
+      "path": ".cursor-plugin/plugin.json",
+      "field": "version"
+    },
+    {
+      "path": ".codex-plugin/plugin.json",
+      "field": "version"
+    },
+    {
+      "path": ".devin-plugin/plugin.json",
+      "field": "version"
+    },
+    {
+      "path": ".kimi-plugin/plugin.json",
+      "field": "version"
+    },
+    {
+      "path": ".antigravity-plugin/plugin.json",
+      "field": "version"
+    },
+    {
+      "path": ".muse-plugin/plugin.json",
+      "field": "version"
+    },
+    {
+      "path": ".claude-plugin/marketplace.json",
+      "field": "plugins.0.version"
+    },
+    {
+      "path": ".muse-plugin/marketplace.json",
+      "field": "plugins.0.version"
+    },
+    {
+      "path": "gemini-extension.json",
+      "field": "version"
+    },
+    {
+      "path": "skills/*/SKILL.md",
+      "field": "version"
+    }
+  ],
+  "audit": {
+    "exclude": [
+      "RELEASE-NOTES.md",
+      "node_modules",
+      ".git",
+      ".version-bump.json",
+      "package-lock.json",
+      "CONTRIBUTING.md"
+    ]
+  }
 }

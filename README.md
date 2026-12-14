@@ -50,6 +50,8 @@ Next up, once you say "write", it launches an autonomous drafting process using 
 
 There's a bunch more to it, but that's the core of the system. And because the skills trigger automatically via workflow slash commands or autonomous orchestration, you don't need to do anything special. Your writing agent just has StoryCraft.
 
+**Deterministic activation (Claude Code, Cursor, Muse).** A `SessionStart` hook runs at the start of each session, after `/clear`, and after compaction, so `using-storycraft` never depends on the model guessing from a description. In a novel project (a `story-state.md`, `story-bible.md`, or `manuscript/` in the working folder) it loads the full skill and your current `story-state.md`, so you resume exactly where you stopped. In any other folder it adds only a short pointer to invoke `using-storycraft` when you ask to write fiction, so coding sessions are not cluttered. Claude Code reports your project folder directly; on Cursor and Muse the hook may start from the plugin folder, in which case you get the pointer and the skill reads `story-state.md` itself. Codex, Devin, and Antigravity have no suitable session-start hook, so they rely on the skill description.
+
 ## Installation
 
 Installation differs by harness. If you use more than one, install StoryCraft separately for each one.
@@ -71,7 +73,7 @@ StoryCraft is available via the Claude Code plugin ecosystem.
 - Register the marketplace:
 
   ```bash
-  /plugin marketplace add leapwithluvi/storycraft-marketplace
+  /plugin marketplace add leapwithluvi/storycraft-skills
   ```
 
 - Install the plugin from this marketplace:
@@ -198,7 +200,7 @@ Cursor Agent automatically applies all 23 skills during your writing sessions.
 - Register the marketplace:
 
   ```bash
-  copilot plugin marketplace add leapwithluvi/storycraft-marketplace
+  copilot plugin marketplace add leapwithluvi/storycraft-skills
   ```
 
 - Install the plugin:
@@ -437,7 +439,8 @@ See `CONTRIBUTING.md` for the complete contribution guide and style standards.
 StoryCraft operates under a **zero-dependency, zero-network, local-only** security model:
 
 - **Zero external dependencies**: No `node_modules`, no third-party packages. All scripts use Node.js built-in modules exclusively.
-- **Zero network access**: No script or skill file makes any network call. No `fetch()`, no `curl`, no `wget`.
+- **Zero network access**: No script, hook, or skill file makes any network call. No `fetch()`, no `curl`, no `wget`.
+- **Read-only session hook**: The `SessionStart` hook and the OpenCode, Pi, and Hermes plugins only read local plugin and project files and print text. They write nothing and run no commands beyond `sed`, `awk`, and `tr`. Details are in `SECURITY.md`.
 - **Zero telemetry**: All state files (`story-state.md`, `story-bible.md`, manuscript chapters) remain 100% local. Nothing is transmitted to external servers.
 - **Automated security scanning**: CI runs integrity checks on every push and PR, scanning for network calls, code execution vectors, obfuscation patterns, XSS injection, and secret material.
 - **Pinned CI actions**: All GitHub Actions are pinned to immutable SHA hashes to prevent supply chain attacks.

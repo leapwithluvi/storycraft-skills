@@ -1,7 +1,7 @@
 ---
 name: novel-chapter-outline
-description: "Use when decomposing structural acts into granular, chapter-by-chapter roadmaps — defines chapter goals, points of view, scene/sequel balance, emotional shifts (+/-), and irresistible cliffhangers or thematic resonances."
-version: "1.0.0"
+description: "Use when turning a plot structure into a chapter-by-chapter roadmap, or when chapters lack a goal, a POV, an emotional shift, or a hook ending"
+version: "1.1.0"
 category: "plotting"
 stage: 2
 tags: ["novel", "fiction", "chapter", "outline", "pacing", "pov", "cliffhanger", "beat-sheet", "structure"]
@@ -153,7 +153,7 @@ If the novel uses multiple perspective characters:
 When completing or updating a chapter outline:
 1. Save the chapter breakdown and beat sheets into `docs/storycraft/chapter-roadmaps.md`.
 2. Log chapter summaries and active POV assignments in `story-state.md` under:
-   - `## Current Active Chapter`
+   - `**Current Active Chapter:**` (header block)
    - `## 2. Active Plot Threads & Stakes`
 3. Prepare the Scene Beats for the immediate next chapter using `novel-scene-beater` or initiate full chapter drafting via `novel-chapter-drafter`.
 4. Set the Next Session Bootstrap Prompt toward scene drafting or chapter execution.

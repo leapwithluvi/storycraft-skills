@@ -22,6 +22,8 @@ Multi-harness hardening: every harness manifest now follows the schema used by t
 - **Removed the `storycraft init` command from the docs.** It never existed as code. `docs/QUICKSTART.md` now shows the real copy commands, and the skills create `story-state.md` and `story-bible.md` from the templates.
 - The Magic / Technology subsection of `templates/story-bible.template.md` is now titled `### Magic / Technology System` (the "(if applicable)" moved into a comment) so skills can reference it exactly.
 
+### Security
+
 - **`SECURITY.md` matches reality.** It said only one file is executable and that every script is Node.js. It now documents the session hook and runtime plugins (read-only, no network, no commands beyond `sed`/`awk`/`tr`), the four executable files, and the GitHub links in the Codex manifest. A test fails if an executable file is added without being listed.
 
 ### Migration notes

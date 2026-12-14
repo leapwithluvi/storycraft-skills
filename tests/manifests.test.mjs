@@ -1,6 +1,6 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 const ROOT = resolve(process.cwd());
@@ -13,14 +13,25 @@ const skillNames = readdirSync(join(ROOT, 'skills'), { withFileTypes: true })
 const cfg = json('.version-bump.json');
 const NAME = 'storycraft';
 
+// "skills/*/SKILL.md" expands to one entry per skill directory.
+const versionEntries = cfg.files.flatMap((e) => {
+  if (!e.path.includes('*')) return [e];
+  const [head, tail] = e.path.split('/*/');
+  return readdirSync(join(ROOT, head)).sort().map((n) => ({ ...e, path: `${head}/${n}/${tail}` }));
+});
+
 function getField(file, field) {
+  if (file.endsWith('.md')) {
+    const fm = read(file).match(/^---\n([\s\S]*?)\n---\n/);
+    return fm?.[1].match(/^version:[ \t]*(["']?)([^"'\s#]+)\1[ \t]*$/m)?.[2];
+  }
   if (file.endsWith('.yaml')) return read(file).match(/^version:[ \t]*["']?([^"'\s#]+)["']?[ \t]*$/m)?.[1];
   return field.split('.').reduce((n, k) => n?.[k], json(file));
 }
 
 describe('Manifest consistency', () => {
   it('every declared version file exists and all versions agree', () => {
-    const versions = cfg.files.map(({ path, field }) => {
+    const versions = versionEntries.map(({ path, field }) => {
       assert.ok(exists(path), `declared manifest missing: ${path}`);
       const v = getField(path, field);
       assert.match(v ?? '', /^\d+\.\d+\.\d+/, `${path} (${field}) has no semver version`);
@@ -30,11 +41,36 @@ describe('Manifest consistency', () => {
   });
 
   it('every plugin manifest on disk is covered by .version-bump.json', () => {
-    const declared = new Set(cfg.files.map(f => f.path));
+    const declared = new Set(versionEntries.map(f => f.path));
     const onDisk = readdirSync(ROOT).filter(d => /^\.[a-z]+-plugin$/.test(d))
       .flatMap(d => readdirSync(join(ROOT, d)).filter(f => /^(plugin\.(json|yaml)|marketplace\.json)$/.test(f)).map(f => `${d}/${f}`))
       .concat(exists('gemini-extension.json') ? ['gemini-extension.json'] : []);
     for (const f of onDisk) assert.ok(declared.has(f), `${f} is not listed in .version-bump.json`);
+  });
+
+  it('every skill carries the plugin version in its frontmatter (set by npm run bump-version)', () => {
+    const pluginVersion = json('package.json').version;
+    const wrong = skillNames.filter((n) => getField(`skills/${n}/SKILL.md`, 'version') !== pluginVersion);
+    assert.deepEqual(wrong, [], `skills not at ${pluginVersion}; run: npm run bump-version -- ${pluginVersion}`);
+  });
+
+  it('SECURITY.md lists exactly the files that are executable', () => {
+    const skip = new Set(['.git', 'node_modules']);
+    const found = [];
+    const walk = (dir) => {
+      for (const e of readdirSync(join(ROOT, dir), { withFileTypes: true })) {
+        if (skip.has(e.name)) continue;
+        const rel = dir ? `${dir}/${e.name}` : e.name;
+        if (e.isDirectory()) walk(rel);
+        else if (statSync(join(ROOT, rel)).mode & 0o111) found.push(rel);
+      }
+    };
+    walk('');
+    const security = read('SECURITY.md');
+    const listed = [...security.matchAll(/`((?:hooks|tests|scripts)\/[\w.-]+)`/g)].map((m) => m[1]);
+    const unlisted = found.filter((f) => !listed.includes(f));
+    assert.deepEqual(unlisted, [], `executable files not named in SECURITY.md: ${unlisted.join(', ')}`);
+    assert.match(security, new RegExp(`Exactly ${['zero','one','two','three','four','five','six'][found.length]}`), `SECURITY.md executable count must say "Exactly ${found.length}" (found: ${found.join(', ')})`);
   });
 
   it('uses one plugin name everywhere', () => {
@@ -168,12 +204,142 @@ describe('Skill packaging', () => {
   });
 });
 
+describe('Skill descriptions', () => {
+  // A description says only WHEN to use a skill. If it summarizes the workflow, agents follow the
+  // summary instead of reading the skill (see superpowers' writing-skills/references/discovery.md).
+  const descOf = (name) => {
+    const m = readFileSync(join(ROOT, 'skills', name, 'SKILL.md'), 'utf8').match(/^description: "([^"\n]*)"$/m);
+    return m ? m[1] : null;
+  };
+
+  it('every description is double-quoted, starts with "Use when", stays short, and has no workflow summary', () => {
+    const bad = [];
+    for (const name of skillNames) {
+      const d = descOf(name);
+      if (d === null) { bad.push(`${name}: description must be on one line, in double quotes, with no inner double quotes`); continue; }
+      if (!d.startsWith('Use when ')) bad.push(`${name}: must start with "Use when " (got "${d.slice(0, 30)}")`);
+      if (d.length > 300) bad.push(`${name}: ${d.length} chars; keep under 300`);
+      if (/ — | – /.test(d)) bad.push(`${name}: contains a dash clause, which usually starts a workflow summary`);
+    }
+    assert.deepEqual(bad, []);
+  });
+
+  it('CLAUDE.md and AGENTS.md carry the exact SKILL.md description (run: npm run sync-descriptions)', () => {
+    const claude = readFileSync(join(ROOT, 'CLAUDE.md'), 'utf8');
+    const agents = readFileSync(join(ROOT, 'AGENTS.md'), 'utf8');
+    const bad = [];
+    for (const name of skillNames) {
+      const d = descOf(name);
+      if (!claude.includes(`- **${name}**: ${d}\n`)) bad.push(`CLAUDE.md: ${name}`);
+      if (!agents.includes(`## ${name}\n\n${d}\n`)) bad.push(`AGENTS.md: ${name}`);
+    }
+    assert.deepEqual(bad, []);
+  });
+});
+
+describe('Skill cross-references', () => {
+  const read2 = (p) => readFileSync(join(ROOT, p), 'utf8');
+  const templateHeadings = new Set();
+  const placeholderHeadings = []; // e.g. "Session [Date]" matches "Session 2026-11-01"
+  for (const f of ['templates/story-state.template.md', 'templates/story-bible.template.md']) {
+    for (const m of read2(f).matchAll(/^#{2,3} (.+)$/gm)) {
+      const h = m[1].trim();
+      if (/\[[^\]]*\]/.test(h)) {
+        const escapeRe = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        placeholderHeadings.push(new RegExp('^' + h.split(/\[[^\]]*\]/).map(escapeRe).join('.+') + '$'));
+      } else templateHeadings.add(h);
+    }
+  }
+  const isTemplateHeading = (h) => templateHeadings.has(h) || placeholderHeadings.some(re => re.test(h));
+  const skillFiles = [];
+  for (const name of skillNames) {
+    skillFiles.push(`skills/${name}/SKILL.md`);
+    const refDir = join(ROOT, 'skills', name, 'references');
+    if (existsSync(refDir)) for (const f of readdirSync(refDir)) skillFiles.push(`skills/${name}/references/${f}`);
+  }
+
+  it('every heading a skill tells the agent to edit exists in the story-state / story-bible templates', () => {
+    const bad = [];
+    for (const f of skillFiles) {
+      read2(f).split('\n').forEach((line, i) => {
+        for (const m of line.matchAll(/`#{2,3} ([^`]+)`/g)) {
+          if (!isTemplateHeading(m[1].trim())) bad.push(`${f}:${i + 1}  \`${m[0].slice(1, -1)}\``);
+        }
+        const q = line.match(/^>\s*#{2,3} (.+)$/);
+        if (q && !isTemplateHeading(q[1].trim().replace(/: .*$/, '')) && !isTemplateHeading(q[1].trim())) {
+          bad.push(`${f}:${i + 1}  quoted example heading "${q[1].trim()}"`);
+        }
+      });
+    }
+    assert.deepEqual(bad, [], 'headings not found in templates/:\n' + bad.join('\n'));
+  });
+
+  it('skills point at header fields and never at the plugin templates as files to edit', () => {
+    const bad = [];
+    for (const f of skillFiles) {
+      read2(f).split('\n').forEach((line, i) => {
+        if (/`## Current Active (Chapter|Scene)`/.test(line)) bad.push(`${f}:${i + 1} header field written as a heading`);
+        if (/Update `templates\//.test(line)) bad.push(`${f}:${i + 1} tells the agent to edit a template file`);
+        if (/storycraft init/.test(line)) bad.push(`${f}:${i + 1} references a CLI that does not exist`);
+      });
+    }
+    assert.deepEqual(bad, []);
+  });
+
+  it('every file in a skill\'s references/ is linked from its SKILL.md, and every relative link resolves', () => {
+    const bad = [];
+    for (const name of skillNames) {
+      const text = read2(`skills/${name}/SKILL.md`);
+      const refDir = join(ROOT, 'skills', name, 'references');
+      if (existsSync(refDir)) {
+        for (const f of readdirSync(refDir)) {
+          if (!text.includes(`](references/${f})`)) bad.push(`skills/${name}: references/${f} is never linked from SKILL.md`);
+        }
+      }
+      for (const m of text.matchAll(/\]\((?!https?:|#)([^)\s]+)\)/g)) {
+        if (!existsSync(join(ROOT, 'skills', name, m[1]))) bad.push(`skills/${name}: broken link ${m[1]}`);
+      }
+    }
+    assert.deepEqual(bad, []);
+  });
+
+  it('references to other skills resolve', () => {
+    const names = new Set(skillNames);
+    const bad = [];
+    for (const f of skillFiles) {
+      for (const m of read2(f).matchAll(/`(novel-[a-z-]+|using-storycraft)`/g)) if (!names.has(m[1])) bad.push(`${f}: ${m[1]}`);
+    }
+    assert.deepEqual(bad, []);
+  });
+});
+
 describe('Runtime entrypoints load', () => {
   it('root index re-exports the OpenCode plugin', async () => {
     const m = await import(join(ROOT, 'index.js'));
     assert.equal(m.default.id, NAME);
     assert.equal(typeof m.default.setup, 'function');
     assert.equal(typeof m.default.server, 'function');
+  });
+
+  it('Pi and OpenCode bootstraps name a plugin directory that resolves the skill references', async () => {
+    const pi = await import(join(ROOT, '.pi/extensions/storycraft.js'));
+    const piText = pi.getBootstrapContent();
+    const piDir = piText.match(/^StoryCraft plugin directory: (.+)$/m)?.[1];
+    assert.ok(piDir, 'Pi bootstrap has no plugin directory line');
+    assert.ok(existsSync(join(piDir, 'skills/using-storycraft/references/pipeline-protocol.md')), 'Pi path does not resolve');
+
+    const oc = await import(join(ROOT, '.opencode/plugins/storycraft.js'));
+    const plugin = await oc.StoryCraftPlugin({ client: null, directory: '.' });
+    const out = { messages: [{ info: { role: 'user', sessionID: 's' }, parts: [{ type: 'text', text: 'hi' }] }] };
+    await plugin['experimental.chat.messages.transform']({}, out);
+    const ocDir = out.messages[0].parts[0].text.match(/^StoryCraft plugin directory: (.+)$/m)?.[1];
+    assert.ok(ocDir, 'OpenCode bootstrap has no plugin directory line');
+    assert.ok(existsSync(join(ocDir, 'skills/using-storycraft/references/pipeline-protocol.md')), 'OpenCode path does not resolve');
+  });
+
+  it('the bootstrap skill stays small because every session pays for it', () => {
+    const size = readFileSync(join(ROOT, 'skills/using-storycraft/SKILL.md')).length;
+    assert.ok(size < 8000, `using-storycraft/SKILL.md is ${size} bytes; move detail into references/ (budget 8000)`);
   });
 
   it('Pi extension injects the bootstrap once', async () => {

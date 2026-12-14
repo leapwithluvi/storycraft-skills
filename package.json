@@ -8,7 +8,8 @@
     "test": "node --test tests/skill-structure.test.mjs tests/manifests.test.mjs && node scripts/validate-skills.mjs && bash tests/test-session-hook.sh",
     "validate": "node scripts/validate-skills.mjs",
     "bump-version": "node scripts/bump-version.mjs",
-    "check-version": "node scripts/bump-version.mjs --check"
+    "check-version": "node scripts/bump-version.mjs --check",
+    "sync-descriptions": "node scripts/sync-context-files.mjs"
   },
   "keywords": [
     "pi-package",

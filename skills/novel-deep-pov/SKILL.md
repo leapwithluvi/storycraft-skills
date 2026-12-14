@@ -1,7 +1,7 @@
 ---
 name: novel-deep-pov
-description: "Use when drafting or editing prose to eliminate psychic distance — removes sensory filter words ('she saw', 'he felt', 'she wondered'), merges authorial voice into character consciousness, and grounds perceptions in somatic immediacy."
-version: "1.0.0"
+description: "Use when prose feels distant or reads like narration, with filter words ('she saw', 'he felt', 'she wondered'), thought tags, or head-hopping"
+version: "1.1.0"
 category: "drafting"
 stage: 3
 tags: ["novel", "fiction", "pov", "deep-pov", "psychic-distance", "filter-words", "voice", "interiority"]
@@ -147,6 +147,6 @@ Human beings react to danger in a strict neurological hierarchy. Deep POV must f
 ## Session State Hook
 
 When completing Deep POV edits:
-1. Update `story-state.md` to ensure the POV character’s current psychological vulnerabilities and somatic state are accurately reflected in `## 3. Session Checkpoint & Recent Decisions`.
+1. Update `story-state.md` to ensure the POV character’s current psychological vulnerabilities and somatic state are accurately reflected in `## 4. Session Checkpoint & Recent Decisions`.
 2. Ensure dialogue in the subsequent scene matches the subtextual depth achieved in Deep POV using `novel-dialogue-subtext`.
 3. Set the Next Session Bootstrap Prompt to draft or polish dialogue and prose rhythm.

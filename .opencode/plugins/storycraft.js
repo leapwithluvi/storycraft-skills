@@ -30,6 +30,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 // Skills directory shared by V1 (config hook) and V2 (setup/ctx.skill.transform)
 const storycraftSkillsDir = path.resolve(__dirname, '../../skills');
+const storycraftPluginDir = path.resolve(__dirname, '../..');
 
 // Simple frontmatter extraction (avoid dependency on skills-core for
 // bootstrap). Handles plain `key: value` lines, quoted values (including
@@ -142,6 +143,9 @@ const getBootstrapContent = (toolMapping) => {
 **IMPORTANT: The using-storycraft skill content is included below. It is ALREADY LOADED - you are currently following it. Do NOT use the skill tool to load "using-storycraft" again - that would be redundant.**
 
 ${content}
+
+StoryCraft plugin directory: ${storycraftPluginDir}
+A skill's references/ links resolve against ${storycraftPluginDir}/skills/<skill-name>/ and the project templates live in ${storycraftPluginDir}/templates/.
 
 ${toolMapping}
 </EXTREMELY_IMPORTANT>`);

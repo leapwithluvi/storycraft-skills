@@ -67,6 +67,9 @@ The using-storycraft skill content is included below and is already loaded for t
 
 ${body}
 
+StoryCraft plugin directory: ${packageRoot}
+A skill's references/ links resolve against ${packageRoot}/skills/<skill-name>/ and the project templates live in ${packageRoot}/templates/.
+
 ${piToolMapping()}
 </EXTREMELY_IMPORTANT>`;
   } catch {

@@ -32,7 +32,7 @@ storycraft-skills/
 ├── .pi/                         # Pi extension package
 ├── hooks/                       # SessionStart hook (Claude Code, Cursor, Muse): full skill + state in novel projects, short pointer elsewhere
 ├── docs/                        # Architecture, quickstart, and design specs
-├── scripts/                     # Developer utilities (validate-skills.mjs, bump-version.mjs)
+├── scripts/                     # Developer utilities (validate-skills.mjs, bump-version.mjs, sync-context-files.mjs)
 ├── tests/                       # Automated validation and verification test suite
 ├── skills/                      # 23 Canonical Skills (Single Source of Truth)
 │   ├── novel-brainstorming/

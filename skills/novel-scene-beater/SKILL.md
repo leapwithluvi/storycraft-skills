@@ -1,7 +1,7 @@
 ---
 name: novel-scene-beater
-description: "Use when drafting or revising granular scene beats within a chapter — applies Jim Butcher's Scene & Sequel dynamics, 'In Late, Out Early' editing, micro-tension injection, and conflict escalation."
-version: "1.0.0"
+description: "Use when a scene drafts flat, starts too early, ends too late, or lacks conflict and tension, or when breaking a chapter into scene beats"
+version: "1.1.0"
 category: "drafting"
 stage: 3
 tags: ["novel", "fiction", "scene", "beats", "drafting", "micro-tension", "pacing", "scene-and-sequel"]
@@ -149,7 +149,7 @@ Even during quiet scenes, tension must hum beneath the surface:
 
 When completing or updating a drafted scene:
 1. Update `story-state.md` under:
-   - `## Current Active Scene`
-   - `## 3. Session Checkpoint & Recent Decisions` (log character injuries, lost inventory, or tactical outcomes).
+   - `**Current Active Scene:**` (header block)
+   - `## 4. Session Checkpoint & Recent Decisions` (log character injuries, lost inventory, or tactical outcomes).
 2. Prepare the sensory and POV adjustments for the subsequent scene using `novel-sensory-immersion` and `novel-deep-pov`.
 3. Set the Next Session Bootstrap Prompt to continue from the immediate next beat.

@@ -1,7 +1,7 @@
 ---
 name: novel-plot-architect
-description: "Use when designing macro-level story architecture, structural acts, major turning points, pinch points, and thematic climaxes — supports Three-Act/Nine-Block, Save the Cat Writes a Novel, Dan Wells 7-Point, and Kishōtenketsu."
-version: "1.0.0"
+description: "Use when a novel needs its overall structure, act breaks, turning points, or midpoint (Three-Act, Save the Cat, 7-Point, Kishotenketsu), or when the plot feels shapeless"
+version: "1.1.0"
 category: "plotting"
 stage: 2
 tags: ["novel", "fiction", "plot", "structure", "three-act", "midpoint", "climax", "beats", "narrative-arc"]
@@ -87,6 +87,9 @@ Pinch Points exist to keep the antagonist relevant while the protagonist pursues
 - Approved premise from `novel-premise-hook` and character arc from `novel-character-architect`.
 
 **If no inputs exist:** Prompt the author for the intended climax (how they want the story to end) and reverse-engineer the starting point.
+
+**Reference files (read on demand, relative to this skill's directory):**
+- [references/macro-structure-frameworks.md](references/macro-structure-frameworks.md): read when selecting or applying Three-Act Nine-Block, Dan Wells 7-Point, or serial arc escalation. It gives the beat-by-beat percentage map for each.
 
 ## Step-by-Step Execution Protocol
 

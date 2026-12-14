@@ -83,6 +83,9 @@ def _build_bootstrap(skills_dir: str) -> str:
         f"directly instead:\n"
         f'`read_file("{skills_dir}/skill-name/SKILL.md")`\n\n'
         f"The StoryCraft skills directory is: `{skills_dir}`\n"
+        f"StoryCraft plugin directory: {os.path.dirname(skills_dir)}\n"
+        f"A skill's references/ links resolve against {skills_dir}/<skill-name>/ "
+        f"and the project templates live in {os.path.dirname(skills_dir)}/templates/.\n"
         f"</EXTREMELY_IMPORTANT>"
     )
 

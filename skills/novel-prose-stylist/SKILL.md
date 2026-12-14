@@ -1,7 +1,7 @@
 ---
 name: novel-prose-stylist
-description: "Use when polishing draft prose for musical cadence, sentence-length variety, active verb vigor, precision nouns, and metaphorical freshness — eliminates verbal bloat, clichés, and mechanical phrasing."
-version: "1.0.0"
+description: "Use when polishing prose that has repetitive sentence lengths, weak verbs, vague nouns, clichés, or stale metaphors"
+version: "1.1.0"
 category: "style"
 stage: 4
 tags: ["novel", "fiction", "prose", "style", "rhythm", "cadence", "metaphor", "voice", "editing", "line-craft"]

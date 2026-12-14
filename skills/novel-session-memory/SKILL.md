@@ -1,7 +1,7 @@
 ---
 name: novel-session-memory
-description: "Use to maintain persistent narrative state across AI sessions, token window limits, and project pauses — manages story-state.md, tracks active chapters and character conditions, and generates zero-latency resume bootstrap prompts."
-version: "1.0.0"
+description: "Use when ending, pausing, or resuming a writing session, when context is running out, or when story-state.md is missing, stale, or contradicts the manuscript"
+version: "1.1.0"
 category: "auxiliary"
 stage: 0
 tags: ["novel", "fiction", "session", "memory", "state", "persistence", "context-window", "continuity", "bootstrap"]
@@ -42,21 +42,19 @@ A novel state file must not be an unstructured dumping ground of conversational 
 - **High Signal-to-Noise**: Only record actionable current facts, active constraints, and immediate forward momentum.
 - **Self-Contained**: An agent reading `story-state.md` for the first time should be able to begin drafting the very next paragraph without asking the author "What happened previously?"
 
-### 2. The Four Pillar State Architecture (`story-state.md`)
-1. **Pillar 1: Narrative Header Coordinates**:
-   - Title, Last Updated Date, Current Active Chapter, Current Active Scene, Active POV Character, Approximate Word Count, Current Story Date/Time.
-2. **Pillar 2: Quick Narrative Summary**:
-   - 2–3 sentences summarizing the total arc so far, followed by 1 sentence on the immediate preceding scene's climax.
-3. **Pillar 3: Active Plot Threads & Stakes**:
-   - *Main Plot (A-Plot)*: Immediate active objective and impending catastrophe if delayed.
-   - *Subplots (B-Plot / C-Plot)*: Emotional or investigative sub-threads currently in play.
-   - *Unresolved Loops*: Secrets, clues, or promises that must be paid off.
-4. **Pillar 4: Session Checkpoint & Delta Log**:
-   - *Character State & Trauma*: New injuries, fatigue levels, emotional breakthroughs.
-   - *Inventory & Currency Delta*: Items acquired, spent, stolen, or lost.
-   - *Canonical World Decisions*: Rules or facts established during this session.
-5. **Pillar 5: The Master Bootstrap Prompt**:
-   - A single, formatted blockquote that the author can copy-paste into a brand-new chat session to resume work flawlessly.
+### 2. The Six-Section State Architecture (`story-state.md`)
+`story-state.md` follows `templates/story-state.template.md` exactly. Never renumber, rename, or merge the sections, because every other skill's Session State Hook points at these headings.
+1. **Header Block** (above the first numbered section): Title, `**Last Updated:**`, `**Target Publishing Format:**`, `**Current Active Chapter:**`, `**Current Active Scene:**`, `**POV Character (this chapter):**`, `**Word Count (approximate):**`.
+2. **`## 1. Quick Narrative Summary`**: 2–3 sentences summarizing the total arc so far, plus what is at stake right now.
+3. **`## 2. Active Plot Threads & Stakes`**:
+   - `### Main Plot`: current status, the protagonist's immediate goal, the primary obstacle, and the stakes.
+   - `### Subplots`: B-plot and C-plot threads, each marked active, dormant, or resolved.
+   - `### Unresolved Questions / Open Loops`: secrets, clues, or promises that must be paid off.
+   - `### Foreshadowing & Setups Planted`: Chekhov's guns with their planned payoff chapter.
+4. **`## 3. Character State Snapshot`**: a table with each character's location, physical state (injuries, fatigue), emotional state, and key knowledge.
+5. **`## 4. Session Checkpoint & Recent Decisions`**: a `### Session [Date]` log of plot decisions, character choices, canonized world facts, and inventory changes, plus `### Pending Decisions (for next session)`.
+6. **`## 5. Next Session Bootstrap Prompt`**: a single blockquote the author can paste into a brand-new chat to resume flawlessly.
+7. **`## 6. Timeline Tracker`**: a table of chapter, scene, in-story time, key event, and POV.
 
 ### 3. The Continuous Synchronization Rule
 Every creative skill in the StoryCraft catalog (`novel-scene-beater`, `novel-character-architect`, `novel-pacing-doctor`, etc.) ends with a **Session State Hook**. The agent must never declare a task complete without executing the corresponding update to `story-state.md`.
@@ -64,11 +62,11 @@ Every creative skill in the StoryCraft catalog (`novel-scene-beater`, `novel-cha
 ## Required Project State & Inputs
 
 **Before executing this skill, check for:**
-- `templates/story-state.template.md` (if initializing for the first time).
+- `story-state.template.md` from the StoryCraft plugin's `templates/` folder (if initializing for the first time).
 - Existing `story-state.md` in the project root.
 - Recent changes from drafted scenes or structural plans.
 
-**If no inputs exist:** Run `storycraft init` or copy from `templates/story-state.template.md`, then interview the author to populate current narrative coordinates.
+**If no inputs exist:** Copy `story-state.template.md` from the StoryCraft plugin's `templates/` folder to `story-state.md` in the project root, then interview the author to populate current narrative coordinates.
 
 ## Step-by-Step Execution Protocol
 
@@ -81,6 +79,7 @@ Every creative skill in the StoryCraft catalog (`novel-scene-beater`, `novel-cha
 
 2. **Step 2: Read Existing `story-state.md`**
    - Open the project's `story-state.md`.
+   - If its headings differ from the template (for example a file written by an older StoryCraft release, with the session checkpoint as section 3, the bootstrap prompt as section 4, and no character snapshot or timeline sections), migrate it in place before editing: move each block's content under the matching template heading, add any missing template section, and never drop content. Tell the author what moved.
    - Reconcile current facts against the previous state (retire resolved plot threads, increment word count, advance the story clock).
 
 3. **Step 3: Update Header & Coordinate Block**
@@ -88,9 +87,11 @@ Every creative skill in the StoryCraft catalog (`novel-scene-beater`, `novel-cha
    - Update `**Current Active Chapter:**` and `**Current Active Scene:**`.
    - Update `**POV Character:**` and `**Word Count:**`.
 
-4. **Step 4: Prune and Update Plot Threads**
-   - Move resolved threads to the historical summary.
-   - Ensure the Main Plot lists the immediate physical obstacle confronting the POV character right now.
+4. **Step 4: Prune and Update Plot Threads, Characters, and Timeline**
+   - In `## 2. Active Plot Threads & Stakes`, retire resolved threads into `## 1. Quick Narrative Summary`, and make sure the Main Plot lists the immediate physical obstacle confronting the POV character right now.
+   - In `## 3. Character State Snapshot`, update each affected character's location, injuries, and knowledge.
+   - In `## 4. Session Checkpoint & Recent Decisions`, add a `### Session [Date]` entry with the plot decisions, canonized facts, and inventory deltas from this session.
+   - In `## 6. Timeline Tracker`, add a row for each scene written.
 
 5. **Step 5: Formulate the Next Session Bootstrap Prompt**
    - Draft the bootstrap prompt following the exact formula:
@@ -107,7 +108,7 @@ Every creative skill in the StoryCraft catalog (`novel-scene-beater`, `novel-cha
 - [ ] Are resolved plot threads pruned to prevent cognitive bloat in future sessions?
 - [ ] Does the Next Session Bootstrap Prompt contain all necessary context to resume drafting without asking clarifying questions?
 - [ ] Is the document free of unnecessary conversational chatter and formatted in clean, parseable Markdown?
-- [ ] Does the timeline tracker match the canonical Master Timeline in `story-bible.md`?
+- [ ] Does `## 6. Timeline Tracker` match `## 4. Timeline & Chronology` in `story-bible.md`?
 
 ## Anti-Patterns & Prohibited AI Tropes
 
@@ -129,29 +130,49 @@ Every creative skill in the StoryCraft catalog (`novel-scene-beater`, `novel-cha
 > 
 > ```markdown
 > # Novel Project State: The Iron Meridian
-> 
+>
 > **Last Updated:** 2026-11-01 16:45 UTC  
+> **Target Publishing Format:** Webnovel (1,500w/ch)  
 > **Current Active Chapter:** Chapter 8: The Gilded Leash  
 > **Current Active Scene:** Scene 1: South Courtyard Extraction  
 > **POV Character (this chapter):** Kira Vance  
 > **Word Count (approximate):** 24,800 words  
-> **Current Story Date & Time:** Year 942, Day 4 (Midnight, 00:15)  
-> 
+>
 > ## 1. Quick Narrative Summary
 > Inquisitor Thorne framed Kira's guild for the southern arsenal theft. To clear her name, Kira breached the subterranean vault beneath the Glass Pavilion, expecting treasury bonds. Instead, she discovered her comatose brother in stasis and recovered the Obsidian Dagger of Voros.
-> 
+>
 > ## 2. Active Plot Threads & Stakes
-> - **Main Plot (A-Plot):** Evacuate the Glass Pavilion with the Obsidian Dagger before the perimeter cordon seals at 00:30. Stakes: Immediate execution.
-> - **Subplot B (Relational):** Captain Brandt believes Kira is a loyal imperial scout; Kira must escape without Brandt seeing her face, or his career and life are forfeit.
-> - **Unresolved Loop:** Who paid the stasis fees for Kira's brother? (Signed with signet ring bearing a cracked emerald).
-> 
-> ## 3. Session Checkpoint & Recent Decisions
-> - **Character State:** Kira suffered second-degree frostbite on right thumb and palm from handling the Obsidian Dagger without gloves (-2 Dexterity with right hand).
-> - **Inventory Delta:** Acquired *The Talon of Voros* (concealed in left boot-heel); expended 2 smoke pellets; down to 1 grappling cartridge.
-> - **World Lore Canonized:** Thermal siphoning rules of obsidian relics verified; stasis pods require imperial ether-batteries.
-> 
-> ## 4. Next Session Bootstrap Prompt
-> > "We are writing 'The Iron Meridian'. Currently drafting Chapter 8, Scene 1 from the Deep POV of Kira Vance. In the previous scene, Kira secured the Obsidian Dagger of Voros from the subterranean vault, but suffered frostbite on her right hand and triggered the silent alarm. She is now standing on the southern glass terrace in heavy rain with 15 minutes before Captain Brandt’s hounds seal the gates. Refer to story-state.md and story-bible.md. Continue drafting from Beat 1: Kira navigating the grease-slick roof gutters toward the stable wall with a numb right hand."
+> ### Main Plot
+> - **Current Status:** Kira is on the southern glass terrace with the dagger; the alarm is silent but live.
+> - **Protagonist's Immediate Goal:** Evacuate the Glass Pavilion before the perimeter cordon seals at 00:30.
+> - **Primary Obstacle:** Captain Brandt's hounds, and a numb right hand.
+> - **Stakes:** Immediate execution.
+> ### Subplots
+> - **Subplot A, Brandt:** active. He believes Kira is a loyal imperial scout; she must escape unseen or his career and life are forfeit.
+> ### Unresolved Questions / Open Loops
+> - [ ] Who paid the stasis fees for Kira's brother? (Signet ring with a cracked emerald.)
+>
+> ## 3. Character State Snapshot
+> | Character | Current Location | Physical State | Emotional State | Key Knowledge |
+> |-----------|-----------------|----------------|-----------------|---------------|
+> | Kira Vance | Southern glass terrace | Second-degree frostbite, right thumb and palm (-2 Dexterity, right hand) | Controlled panic | Knows her brother is alive; does not know who pays for the stasis |
+> | Capt. Brandt | Main gate | Unhurt | Suspicious | Knows the vault was breached; does not know by whom |
+>
+> ## 4. Session Checkpoint & Recent Decisions
+> ### Session 2026-11-01
+> - Kira handled the dagger bare-handed (frostbite); acquired *The Talon of Voros* (hidden in her left boot-heel); spent 2 smoke pellets, 1 grappling cartridge left.
+> - Canonized: thermal siphoning rules of obsidian relics; stasis pods require imperial ether-batteries.
+> ### Pending Decisions (for next session)
+> - [ ] Does Kira tell Brandt about her brother?
+>
+> ## 5. Next Session Bootstrap Prompt
+> > **Resume Prompt:** We are currently writing **The Iron Meridian**, Chapter 8, Scene 1. The POV character is Kira Vance, who is on the southern glass terrace in heavy rain. In the previous scene, Kira secured the Obsidian Dagger of Voros from the subterranean vault, suffered frostbite on her right hand, and triggered the silent alarm. The immediate next beat is: Kira navigating the grease-slick roof gutters toward the stable wall with a numb right hand. Refer to `story-state.md` for full continuity context and `story-bible.md` for character/world reference. Continue from Beat 1.
+>
+> ## 6. Timeline Tracker
+> | Chapter | Scene | Timeline (In-Story) | Key Event | POV |
+> |---------|-------|-------------------|-----------|-----|
+> | Ch 7 | Sc 3 | Year 942, Day 4, 00:00 | Vault breach; dagger recovered | Kira Vance |
+> | Ch 8 | Sc 1 | Year 942, Day 4, 00:15 | South courtyard extraction begins | Kira Vance |
 > ```
 
 ## Session State Hook

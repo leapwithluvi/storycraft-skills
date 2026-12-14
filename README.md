@@ -439,7 +439,8 @@ See `CONTRIBUTING.md` for the complete contribution guide and style standards.
 StoryCraft operates under a **zero-dependency, zero-network, local-only** security model:
 
 - **Zero external dependencies**: No `node_modules`, no third-party packages. All scripts use Node.js built-in modules exclusively.
-- **Zero network access**: No script or skill file makes any network call. No `fetch()`, no `curl`, no `wget`.
+- **Zero network access**: No script, hook, or skill file makes any network call. No `fetch()`, no `curl`, no `wget`.
+- **Read-only session hook**: The `SessionStart` hook and the OpenCode, Pi, and Hermes plugins only read local plugin and project files and print text. They write nothing and run no commands beyond `sed`, `awk`, and `tr`. Details are in `SECURITY.md`.
 - **Zero telemetry**: All state files (`story-state.md`, `story-bible.md`, manuscript chapters) remain 100% local. Nothing is transmitted to external servers.
 - **Automated security scanning**: CI runs integrity checks on every push and PR, scanning for network calls, code execution vectors, obfuscation patterns, XSS injection, and secret material.
 - **Pinned CI actions**: All GitHub Actions are pinned to immutable SHA hashes to prevent supply chain attacks.

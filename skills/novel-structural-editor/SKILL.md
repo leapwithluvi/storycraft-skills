@@ -1,7 +1,7 @@
 ---
 name: novel-structural-editor
-description: "Use when executing developmental and structural manuscript audits — tracks setup-and-payoff matrices, audits Chekhov's guns, detects plot holes and motivational inconsistencies, and ensures thematic cohesion across the narrative arc."
-version: "1.0.0"
+description: "Use when auditing a manuscript for plot holes, dropped setups, unpaid Chekhov's guns, unmotivated character choices, or a theme that does not hold together"
+version: "1.1.0"
 category: "revision"
 stage: 5
 tags: ["novel", "fiction", "editing", "structural-editing", "developmental-editing", "plot-holes", "foreshadowing", "chekhovs-gun", "revision"]
@@ -133,6 +133,6 @@ When completing a structural edit:
 1. Save the full Setup-to-Payoff ledger and plot integrity report into `docs/storycraft/audits/structural-audit.md`.
 2. Update `story-state.md` under:
    - `## 2. Active Plot Threads & Stakes` (retire resolved threads, update unearned open loops).
-   - `## 3. Session Checkpoint & Recent Decisions` (log changes to setup-and-payoff logic).
+   - `## 4. Session Checkpoint & Recent Decisions` (log changes to setup-and-payoff logic).
 3. Update the master timeline and lore entries in `story-bible.md`.
 4. Set the Next Session Bootstrap Prompt toward continuity checking (`novel-continuity-checker`) or pacing fixes (`novel-pacing-doctor`).

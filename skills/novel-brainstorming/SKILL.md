@@ -1,7 +1,7 @@
 ---
 name: novel-brainstorming
-description: "Use before designing outlines or drafting prose — conducts a disciplined Socratic interview to explore core thematic intent, tone, emotional resonance, comparable titles (comps), target audience, and high-concept story seeds."
-version: "1.0.0"
+description: "Use when a novel idea is still a raw spark, before designing outlines or drafting prose, or when the author needs help finding theme, tone, comparable titles, and audience"
+version: "1.1.0"
 category: "ideation"
 stage: 0
 tags: ["novel", "fiction", "brainstorming", "ideation", "interview", "theme", "tone", "concept", "socratic"]
@@ -71,6 +71,9 @@ Before plotting physical events, determine the emotional state of the final chap
 - If completely blank: Offer three distinct high-concept narrative seeds based on preferred genres.
 
 **If no inputs exist:** Ask: *"Tell me about the single visual image, character dilemma, or feeling that made you want to write this story."*
+
+**Reference files (read on demand, relative to this skill's directory):**
+- [references/socratic-interrogation-handbook.md](references/socratic-interrogation-handbook.md): read when the concept lacks emotional vulnerability, a clear thematic argument, a high-concept hook, or an ending. It holds curated Socratic questions; ask only 1–2 per turn.
 
 ## Step-by-Step Execution Protocol
 

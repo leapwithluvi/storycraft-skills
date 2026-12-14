@@ -1,7 +1,7 @@
 ---
 name: novel-twist-architect
-description: "Use when engineering shocking, airtight plot twists, red herrings, misdirection, and climactic reveals — applies the Fair-Play Clue Protocol, Recontextualization Mechanics, and Aristotelian Peripeteia & Anagnorisis."
-version: "1.0.0"
+description: "Use when planning a plot twist, reveal, red herring, or misdirection, or when a twist feels unfair, obvious, or unearned"
+version: "1.1.0"
 category: "plotting"
 stage: 2
 tags: ["novel", "fiction", "plot-twist", "mystery", "revelation", "misdirection", "red-herring", "recontextualization", "thriller"]

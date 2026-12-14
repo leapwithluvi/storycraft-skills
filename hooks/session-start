@@ -62,9 +62,16 @@ else
 fi
 
 if [ -n "$novel_note" ]; then
+  # The injected copy has no file location of its own, and the model's working
+  # directory is the novel project, so tell it where the plugin lives. Without
+  # this, "references/..." links and template copies cannot be resolved.
+  dir_note=""
+  if [ -n "$plugin_real" ]; then
+    dir_note="${nl}StoryCraft plugin directory: ${plugin_real}${nl}A skill's references/ links resolve against ${plugin_real}/skills/<skill-name>/ and the project templates live in ${plugin_real}/templates/.${nl}"
+  fi
   # Skill body without its YAML frontmatter.
   skill_text=$(awk 'BEGIN{n=0} /^---[[:space:]]*$/ && n<2 {n++; next} n>=2 {print}' "$SKILL_FILE")
-  context="<EXTREMELY_IMPORTANT>${nl}StoryCraft: ${novel_note} The using-storycraft skill is already loaded below; follow it and do not load it again.${nl}${nl}${skill_text}${state_block}${nl}</EXTREMELY_IMPORTANT>"
+  context="<EXTREMELY_IMPORTANT>${nl}StoryCraft: ${novel_note} The using-storycraft skill is already loaded below; follow it and do not load it again.${nl}${dir_note}${nl}${skill_text}${state_block}${nl}</EXTREMELY_IMPORTANT>"
 else
   context="<EXTREMELY_IMPORTANT>${nl}StoryCraft skills are installed. When the user wants to write, plan, draft, review, or continue fiction or a novel, invoke the using-storycraft skill first, before any other response. Otherwise ignore this note.${nl}</EXTREMELY_IMPORTANT>"
 fi

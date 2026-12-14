@@ -1,7 +1,7 @@
 ---
 name: novel-pacing-doctor
-description: "Use when diagnosing narrative drag, saggy middles, or rushed climaxes — calculates scene-to-sequel compression ratios, audits tension curves, and injects micro-deadlines and narrative ticking clocks."
-version: "1.0.0"
+description: "Use when a story drags, the middle sags, scenes feel too long or too rushed, or tension flattens before the climax"
+version: "1.1.0"
 category: "revision"
 stage: 5
 tags: ["novel", "fiction", "pacing", "revision", "tension", "editing", "scene-sequel", "ticking-clock", "momentum"]
@@ -146,6 +146,6 @@ When pacing drags, inject one of three temporal pressure mechanisms:
 When completing pacing adjustments:
 1. Update `story-state.md` with revised chapter timestamps and active ticking clocks under:
    - `## 2. Active Plot Threads & Stakes`
-   - `## 3. Session Checkpoint & Recent Decisions`
+   - `## 4. Session Checkpoint & Recent Decisions`
 2. Audit the structural impact using `novel-structural-editor`.
 3. Set the Next Session Bootstrap Prompt toward continuity checks or chapter revision.

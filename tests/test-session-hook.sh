@@ -28,7 +28,7 @@ mkdir -p "$TMP/bible/manuscript"
 CLAUDE_PLUGIN_ROOT=x CLAUDE_PROJECT_DIR="$TMP/bible" "$HOOK" > "$TMP/bible.json"
 node -e '
   const c = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).hookSpecificOutput.additionalContext;
-  if (!c.includes("no story-state.md yet") || c.length < 5000 || c.includes("## Current story-state.md")) process.exit(1);
+  if (!c.includes("no story-state.md yet") || !c.includes("<HARD-GATE>") || c.includes("## Current story-state.md")) process.exit(1);
 ' "$TMP/bible.json" || fail "manuscript/ folder should load the full skill without state"
 
 # 2. Novel project with awkward characters (quotes, backslash, tab, CRLF, unicode).
@@ -82,5 +82,33 @@ node -e '
   const c = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).additional_context;
   if (!c.includes("invoke the using-storycraft skill first") || c.length > 600 || c.includes("plugin-dir state")) process.exit(1);
 ' "$TMP/plugin-root.json" || fail "plugin-root cwd must yield the pointer tier, not the plugin dir's state"
+
+# 7. The injected copy must say where the plugin lives, and that path must resolve to the
+# skill's references/ files (the model's working directory is the novel project).
+CLAUDE_PLUGIN_ROOT=x CLAUDE_PROJECT_DIR="$TMP/novel" "$HOOK" > "$TMP/dir.json"
+plugin_dir=$(node -e '
+  const c = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).hookSpecificOutput.additionalContext;
+  const m = c.match(/^StoryCraft plugin directory: (.+)$/m);
+  if (!m) process.exit(1);
+  process.stdout.write(m[1]);
+' "$TMP/dir.json") || fail "injected context has no plugin directory line"
+[ -f "$plugin_dir/skills/using-storycraft/references/pipeline-protocol.md" ] \
+  || fail "plugin directory '$plugin_dir' does not resolve the skill's references/ files"
+[ -f "$plugin_dir/templates/story-state.template.md" ] || fail "plugin directory does not resolve templates/"
+
+# 8. Hermes bootstrap names a skills directory that exists (stubbed host, no Hermes needed).
+if command -v python3 >/dev/null 2>&1; then
+  (cd "$ROOT" && python3 - <<'PY'
+import importlib.util, os, sys
+spec = importlib.util.spec_from_file_location("storycraft_hermes", ".hermes-plugin/__init__.py")
+m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+skills_dir = m._skills_dir()
+text = m._build_bootstrap(skills_dir)
+assert os.path.isdir(skills_dir), skills_dir
+assert os.path.isfile(os.path.join(skills_dir, "using-storycraft", "references", "pipeline-protocol.md"))
+assert "StoryCraft plugin directory: " + os.path.dirname(skills_dir) in text
+PY
+  ) || fail "Hermes bootstrap does not resolve skill references"
+fi
 
 echo "PASS: session-start hook (all checks)"

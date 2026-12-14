@@ -1,7 +1,7 @@
 ---
 name: novel-continuity-checker
-description: "Use when auditing chapters for factual inconsistencies, timeline contradictions, character physical drift, inventory leaks, and magic rule violations — compares draft text against the canonical Story Bible."
-version: "1.0.0"
+description: "Use when checking drafted chapters for contradictions in timeline, character appearance, injuries, inventory, location, or magic rules against the story bible"
+version: "1.1.0"
 category: "continuity"
 stage: 6
 tags: ["novel", "fiction", "continuity", "audit", "editing", "lore", "timeline", "consistency", "fact-checking"]
@@ -153,7 +153,7 @@ In fiction, characters do not have video-game health bars that reset after a nig
 When completing a continuity check:
 1. Save the Forensic Continuity Audit Report into `docs/storycraft/audits/continuity-audit-ch[N].md`.
 2. Update `story-state.md` under:
-   - `## 3. Session Checkpoint & Recent Decisions` (log resolved continuity issues or canonized adjustments).
+   - `## 4. Session Checkpoint & Recent Decisions` (log resolved continuity issues or canonized adjustments).
    - Check that inventory and injury trackers are 100% synchronized with the latest draft facts.
 3. Record any newly introduced facts in `story-bible.md`.
 4. Set the Next Session Bootstrap Prompt toward the next chapter drafting phase.

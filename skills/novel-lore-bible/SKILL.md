@@ -1,7 +1,7 @@
 ---
 name: novel-lore-bible
-description: "Use when creating, expanding, and curating the comprehensive project story bible — organizes relational character dossiers, world laws, chronological timelines, faction hierarchies, and thematic motifs into a single canonical source of truth."
-version: "1.0.0"
+description: "Use when creating or updating story-bible.md, or when new canon (characters, places, rules, dates) appears in a draft and must be recorded"
+version: "1.1.0"
 category: "continuity"
 stage: 6
 tags: ["novel", "fiction", "bible", "lore", "worldbuilding", "canon", "continuity", "timeline", "codex"]
@@ -43,18 +43,22 @@ In fiction writing, lore must never live scattered across disjointed scratchpads
 - **Relational Markdown Linking**: Use cross-referencing between sections (e.g., linking a character's weapon back to the specific magic rules section; linking a battle site back to the master timeline).
 
 ### 2. The Granular Lore Taxonomy
-The Story Bible is organized into eight non-overlapping relational domains:
-1. **Premise & Thematic Anchor**: The Core Dramatic Question, logline, target word count, and narrative tone.
-2. **Character Dossiers**:
+`story-bible.md` follows the template in `templates/story-bible.template.md` exactly: a header block (Genre, Target Publishing Format, Target Word Count, POV Style, Tense, Tone, Themes) and eight numbered, non-overlapping sections. Never renumber, rename, or merge them, because every other skill points at these headings.
+1. **`## 1. Premise & Core Dramatic Question`**: The Core Dramatic Question, logline, and narrative tone.
+2. **`## 2. Character Profiles`**:
    - *Physical Anchors*: Height, scars, gait, vocal idiolect, clothing style.
    - *Psychological Anchors*: The Lie, the Ghost, Want vs. Need, Fatal Flaw.
    - *Relational Web*: Who they owe, who they love, who they would murder.
-3. **Worldbuilding & Environmental Rules**: Geography, climate, city quarters, currency, legal codes, taboos.
-4. **Magic, Technology & Power Systems**: Source, exact costs, physical limitations, failure consequences, historical breakthroughs.
-5. **Key Locations & Sensory Anchors**: Concrete sensory signatures for each recurring venue (smells, sounds, architectural grit).
-6. **Chronological Master Timeline**: Day-by-day story timeline + deep history epochs.
-7. **Factions, Orders & Power Structures**: Internal hierarchy, public front vs. secret agenda, motto, insignia.
-8. **Motifs, Themes & Symbolic Echoes**: Recurring sensory motifs (e.g., silver moths, dry well water, ticking clocks).
+3. **`## 3. Worldbuilding`**, in four subsections:
+   - `### Geography & Setting`: concrete sensory signatures for each recurring venue (smells, sounds, architectural grit).
+   - `### Social & Political Structure`: power structure, economy, culture, taboos, legal codes.
+   - `### Magic / Technology System`: source, exact costs, physical limitations, failure consequences (artifacts and relics are logged here).
+   - `### Flora, Fauna & Environment`: climate, creatures, weather patterns.
+4. **`## 4. Timeline & Chronology`**: the backstory timeline plus the chapter-by-chapter story timeline.
+5. **`## 5. Faction & Organization Registry`**: internal hierarchy, public front vs. secret agenda, insignia.
+6. **`## 6. Recurring Motifs & Symbols`**: recurring sensory motifs (e.g., silver moths, dry well water, ticking clocks).
+7. **`## 7. Language & Naming Conventions`**: naming logic, in-world terms, slang.
+8. **`## 8. Research Notes & References`**: real-world research and source material.
 
 ### 3. The Canonization Protocol
 When an author or agent drafts a scene that introduces a new fact (e.g., "Uncle Corin lost his left eye at the siege of Morvath"):
@@ -64,16 +68,17 @@ When an author or agent drafts a scene that introduces a new fact (e.g., "Uncle 
 ## Required Project State & Inputs
 
 **Before executing this skill, check for:**
-- `templates/story-bible.template.md` (for new initializations).
+- `story-bible.template.md` from the StoryCraft plugin's `templates/` folder (for new initializations).
 - Existing `story-bible.md` in the project root.
 - Recent chapter drafts or world notes from `novel-worldbuilder` and `novel-character-architect`.
 
-**If no inputs exist:** Run initialization from `templates/story-bible.template.md` and populate initial sections from author briefing.
+**If no inputs exist:** Copy `story-bible.template.md` from the StoryCraft plugin's `templates/` folder to `story-bible.md` in the project root, then populate the sections from the author's briefing.
 
 ## Step-by-Step Execution Protocol
 
 1. **Step 1: Workspace Initialization or Verification**
-   - Check if `story-bible.md` exists in the novel directory. If not, instantiate it using `storycraft init` or the project template.
+   - Check if `story-bible.md` exists in the novel directory. If not, create it by copying `story-bible.template.md` from the StoryCraft plugin's `templates/` folder.
+   - If it exists but its headings differ from the template (for example a file written by an older StoryCraft release that listed magic, locations, or the timeline as separate top-level sections), migrate it in place before adding anything: move each block's content under the matching template heading, and never drop content. Tell the author what moved.
 
 2. **Step 2: Information Extraction & Deduplication**
    - Read the incoming author notes or chapter draft.
@@ -84,14 +89,14 @@ When an author or agent drafts a scene that introduces a new fact (e.g., "Uncle 
    - Format character and location additions using the standardized markdown schema (ensuring Want, Need, Lie, and sensory anchors are explicitly logged).
 
 4. **Step 4: Timeline Synchronization**
-   - Insert new chronological milestones into the Master Timeline with relative day markers (`Day 1: Arrival`, `Day 3: The Ball`, `Day 4, 02:00: Vault Breach`).
+   - Insert new chronological milestones into `## 4. Timeline & Chronology` with relative day markers (`Day 1: Arrival`, `Day 3: The Ball`, `Day 4, 02:00: Vault Breach`).
 
 5. **Step 5: Relational Cross-Referencing**
    - Link related entities (e.g., under Faction A, list all affiliated characters; under Location B, list all scenes taking place there).
 
 ## Quality Checklist & Verification Criteria
 
-- [ ] Does `story-bible.md` contain all 8 canonical domains?
+- [ ] Does `story-bible.md` contain all 8 numbered sections of the template, with the original headings?
 - [ ] Are character profiles complete with Lie, Want, Need, physical scars, and distinct voice traits?
 - [ ] Are magic and tech rules codified with explicit costs, limits, and failure penalties?
 - [ ] Is the timeline organized sequentially without overlapping or missing days?
@@ -115,13 +120,13 @@ When an author or agent drafts a scene that introduces a new fact (e.g., "Uncle 
 > A magical knife found in the catacombs. It glows with dark power and can cut through almost anything. It has a mysterious curse on it that makes the wielder feel evil.
 
 **After (Standardized Canon Schema, Strict Limitations, Concrete Cost):**
-> ### 4.3 Artifact Codex: The Obsidian Dagger of Voros  
+> ### Magic / Technology System: The Obsidian Dagger of Voros  
 > - **Canonical Name:** The Talon of Voros (*Athame of the First Exarch*)  
 > - **Physical Description:** 9-inch single-edged blade carved from volcanic volcanic glass, hilt wrapped in boiled eel-skin; blade emits no reflection and is ice-cold to the touch (causes frostbite on bare skin after 60 seconds).  
 > - **Power & Mechanics:** Pierces ward-cloth and magical barriers up to Tier 3 by grounding metaphysical resonance into thermal energy.  
 > - **The Inflexible Cost:** For every inch of ward-cloth pierced, the blade absorbs the wielder's body heat, reducing core body temperature by 1.5°F. Piercing an entire barrier causes immediate hypothermic shivering and blood-cough.  
 > - **Current Custody:** Stolen by Kira Vance in Chapter 7; concealed inside her hollow boot-heel.  
-> - **Cross-References:** See *Magic Rules §4.1 (Thermal Siphoning)* and *Character Dossier §2.2 (Kira Vance)*.
+> - **Cross-References:** See *Magic / Technology System: Thermal Siphoning* and *Character Profiles: Kira Vance*.
 
 ### Example 2: Chronological Master Timeline Logging
 
@@ -132,17 +137,20 @@ When an author or agent drafts a scene that introduces a new fact (e.g., "Uncle 
 > - Chapter 4: That night John investigates.
 
 **After (Precise Relational Timeline):**
-> ### 6. Chronological Master Timeline  
-> - **Year 942, Autumn Month (Harvest Moon):**  
->   - **Day 1 (Monday, Oct 12, 14:00):** John Cross arrives at Port Morvath on the coastal packet *Zephyr*. Checked in at the Anchor & Thistle Inn. (Chapter 1)  
->   - **Day 3 (Wednesday, Oct 14, 09:30):** First audience with Mayor Vane at the Old Guildhall; Vane offers the 500-sovereign commission. John notices Vane’s missing left cufflink. (Chapter 2)  
->   - **Day 8 (Monday, Oct 19, 23:45):** Murder of Guildmaster Thorne at the dry docks. Est. time of death: 23:00–00:30 (tide was receding). (Chapter 3)  
->   - **Day 9 (Tuesday, Oct 20, 02:15):** John breaches Thorne’s office; discovers the ledger is missing and the safe unlocked from the inside. Encounter with the masked assassin. (Chapter 4)
+> ## 4. Timeline & Chronology
+> ### Story Timeline (Chapter by Chapter)
+>
+> | Day / Date | Chapter(s) | Key Events | Character Changes |
+> |------------|-----------|------------|-------------------|
+> | Day 1 (Mon, Oct 12, 14:00) | Ch 1 | John Cross arrives at Port Morvath on the packet *Zephyr*; checks in at the Anchor & Thistle Inn. | None yet. |
+> | Day 3 (Wed, Oct 14, 09:30) | Ch 2 | First audience with Mayor Vane at the Old Guildhall; Vane offers the 500-sovereign commission. John notices Vane's missing left cufflink. | John accepts the commission. |
+> | Day 8 (Mon, Oct 19, 23:45) | Ch 3 | Murder of Guildmaster Thorne at the dry docks. Est. time of death 23:00–00:30 (tide receding). | John becomes a witness. |
+> | Day 9 (Tue, Oct 20, 02:15) | Ch 4 | John breaches Thorne's office; the ledger is missing and the safe was unlocked from the inside. He meets the masked assassin. | John is wounded (left forearm). |
 
 ## Session State Hook
 
 When completing Story Bible updates:
 1. Verify that all changes to canon are reflected in `story-state.md` under:
-   - `## 3. Session Checkpoint & Recent Decisions`
+   - `## 4. Session Checkpoint & Recent Decisions`
 2. Run `novel-continuity-checker` against the newest draft chapters to ensure no violations of newly established lore have occurred.
 3. Set the Next Session Bootstrap Prompt toward the next chapter execution or continuity verification.

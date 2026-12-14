@@ -60,15 +60,9 @@ Installation differs by harness. If you use more than one, install StoryCraft se
 
 StoryCraft is available via the Claude Code plugin ecosystem.
 
-#### Official Marketplace
-
-- Install the plugin from Anthropic's official marketplace:
-
-  ```bash
-  /plugin install storycraft@claude-plugins-official
-  ```
-
 #### StoryCraft Marketplace
+
+This repository is its own Claude Code marketplace. StoryCraft is not listed in Anthropic's official directory.
 
 - Register the marketplace:
 

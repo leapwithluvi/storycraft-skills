@@ -135,7 +135,7 @@ StoryCraft solves this through a dual-file state persistence architecture:
 
 ## 5. Verification & Testing
 
-Every skill undergoes automated validation via `npm test` or `./tests/run-validation.sh`:
+Every skill undergoes automated validation via `npm test` (the full suite) or `./tests/run-validation.sh` (the skill validator plus a check that `dist/` and `bin/` are not tracked):
 - Validates opening/closing YAML frontmatter delimiters.
 - Verifies `name` and `description` properties.
 - Checks presence of all 9 canonical sections.

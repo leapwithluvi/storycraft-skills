@@ -53,7 +53,7 @@ StoryCraft Skills operates under a **zero-dependency, zero-network, local-only**
 ### File Integrity
 
 - **Binary files**: Only `assets/storycraft-logo.jpg` (project logo, 162 KB JPEG). No other binary files exist or should exist in this repository.
-- **Executable files**: Exactly four, and a test fails if the list changes: `hooks/session-start` (the SessionStart hook), `hooks/run-hook.cmd` (its Windows wrapper), `tests/run-validation.sh` (a bash wrapper that runs `npm test`), and `tests/test-session-hook.sh` (the hook's behavioral test). No other file should have executable permissions.
+- **Executable files**: Exactly four, and a test fails if the list changes: `hooks/session-start` (the SessionStart hook), `hooks/run-hook.cmd` (its Windows wrapper), `tests/run-validation.sh` (runs the skill validator and checks that `dist/` and `bin/` are not tracked), and `tests/test-session-hook.sh` (the hook's behavioral test). No other file should have executable permissions.
 - **Plugin configurations**: All `.json` plugin manifests contain only static metadata (name, version, description, file paths). No URLs other than the project's own GitHub repository, the maintainer's GitHub profile, and GitHub's standard privacy and terms pages (the Codex listing links to them). No manifest or script fetches any URL.
 
 ### CI/CD Security
